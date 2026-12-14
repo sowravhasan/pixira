@@ -16,5 +16,5 @@ export default function RootLayout({ children }) {
   const orgLd = { "@context":"https://schema.org","@graph":[
     {"@type":"Organization",name:"Pixira",url:"https://pixira.pages.dev/",logo:"https://pixira.pages.dev/pixira-logo.png",founder:{"@type":"Person",name:"Sowrav Hasan",url:"https://sowravhasan.pages.dev"}},
     {"@type":"WebSite",name:"Pixira",url:"https://pixira.pages.dev/",inLanguage:"en"} ] };
-  return <html lang="en"><head><link rel="preload" href="/fonts/fraunces-900.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /></head><body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} /><Chrome>{children}</Chrome></body></html>;
+  return <html lang="en" suppressHydrationWarning><head><link rel="preload" href="/fonts/fraunces-900.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /></head><body suppressHydrationWarning><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} /><Chrome>{children}</Chrome></body></html>;
 }

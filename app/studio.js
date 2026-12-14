@@ -158,7 +158,7 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
             onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") inputRef.current?.click(); }}
           >
             <strong>Drop images here, or click to browse</strong>
-            <span>PNG, JPG, WebP, GIF, BMP, SVG, AVIF or ICO · up to 50 files · 50 MB each</span>
+            <span>PNG, JPG, WebP, GIF, BMP, SVG, AVIF, ICO or HEIC · up to 50 files · 50 MB each</span>
           </div>
           <input
             ref={inputRef}

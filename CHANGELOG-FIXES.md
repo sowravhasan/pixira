@@ -11,3 +11,7 @@
 - FIX 10: WebApplication JSON-LD only on home + 8 tool pages, verified in out/.
 Build: npm ci && npm run build passes, 17 routes generated (13 pages + 404/not-found + sitemap + robots).
 Not verified: Lighthouse/PageSpeed (run after deploy), live curl trailing-slash check (needs deploy), HEIC with a real iPhone file in this environment.
+- Social tags: About/Privacy/Terms/Contact now have page-specific openGraph/twitter with og:url equal to canonical.
+- Mobile menu: hamburger <=900px with aria-expanded/controls, Escape/link/resize close, body scroll lock, one-row header, logo 36px/28px, safe-area padding, scroll-margin for #converter.
+- Light only: color-scheme:light, no theme toggle/logic; one-time localStorage cleanup for the old key remains.
+- Drop-zone helper lists HEIC. Build and link crawl verified after changes.
