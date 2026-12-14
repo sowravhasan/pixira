@@ -9,6 +9,7 @@ export const metadata = {
   twitter: { card: "summary_large_image", title: "Pixira — Convert, Compress & Enhance Images Online", description: "Sharper images. Smaller files. Zero uploads.", images: ["/og-image.png"] },
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/favicon.ico", sizes: "48x48" }, { url: "/favicon-32.png", sizes: "32x32", type: "image/png" }, { url: "/favicon-16.png", sizes: "16x16", type: "image/png" }], apple: "/apple-touch-icon.png" },
   manifest: "/site.webmanifest",
+  verification: { google: "GA-T3fBTiZsY4RPWQFMrNfvQe-JN2dZb24eaywFVb80" },
 };
 export const viewport = { themeColor: "#B8241A" };
 export default function RootLayout({ children }) {
