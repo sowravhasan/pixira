@@ -1,0 +1,8 @@
+# Pixira
+> Free browser-based image converter, compressor and enhancer. Images never leave the user's device.
+- Home: https://pixira.pages.dev/
+- PNG to WebP: https://pixira.pages.dev/convert/png-to-webp/
+- HEIC to JPG: https://pixira.pages.dev/heic-to-jpg/
+- Compress image to 100KB: https://pixira.pages.dev/compress/image-to-100kb/
+- Upscale image: https://pixira.pages.dev/enhance/upscale-image/
+- Privacy: https://pixira.pages.dev/privacy/

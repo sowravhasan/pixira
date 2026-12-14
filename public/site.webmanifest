@@ -1,0 +1,11 @@
+{
+  "name": "Pixira — Convert, Compress & Enhance Images",
+  "short_name": "Pixira",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#B8241A",
+  "background_color": "#FAF5EF",
+  "display": "standalone"
+}

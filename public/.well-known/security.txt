@@ -1,0 +1,3 @@
+Contact: mailto:sowravhasan101@gmail.com
+Preferred-Languages: en, bn
+Canonical: https://pixira.pages.dev/.well-known/security.txt

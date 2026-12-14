@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "heic2any": "0.0.4",
+    "jszip": "3.10.2",
+    "modern-gif": "2.1.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "name": "pixira",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "start": "next start"
+  },
+  "version": "1.0.0"
+}
