@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import JSZip from "jszip";
 import CompareSlider from "../components/CompareSlider";
 import { OUTPUT_FORMATS, compressImage, convertImage, enhanceImage, formatBytes, loadImage } from "../lib/convert";
 
@@ -101,6 +100,7 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
   }
 
   async function downloadZip() {
+    const { default: JSZip } = await import("jszip");
     const zip = new JSZip();
     converted.forEach((item) => zip.file(item.result.filename, item.result.blob));
     const blob = await zip.generateAsync({ type: "blob" });
@@ -150,8 +150,8 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
 
   return (
         <section id="converter"><div className="wrap">
-          <h2>{heading}</h2><p className="privacy-badge">Your images never leave your device · HEIC supported · Paste with Ctrl+V or drop anywhere</p>
-          <p className="muted">Input: PNG, JPG, WebP, GIF, BMP, SVG, AVIF, ICO and HEIC. Maximum 50 files, 50 MB each. <button className="linklike" onClick={addSample}>Try with a demo image</button></p>
+          <h2>{heading}</h2><p className="privacy-badge">Private: files stay on your device.</p>
+          <details className="formats-disclosure"><summary>Supported formats</summary><p className="muted">Input: PNG, JPG, WebP, GIF, BMP, SVG, AVIF, ICO and HEIC. Maximum 50 files, 50 MB each.</p></details><p><button className="linklike" onClick={addSample}>Try a demo image</button></p>
           <div
             className={`drop ${drag ? "drag" : ""}`}
             onClick={() => inputRef.current?.click()}
@@ -258,12 +258,12 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
             <div><label>Batch</label><div>{items.length} files · {formatBytes(totalOriginal)}{converted.length ? ` → ${formatBytes(totalConverted)}` : ""}</div></div>
           </div>}
 
-          <div className="preset-row" aria-label="One-click presets">
+          <details className="more-options"><summary>More options</summary><div className="preset-row" aria-label="One-click presets">
             <button className="btn secondary" onClick={() => { setMode("compress"); setCompressOptions({ ...compressOptions, format: "auto", quality: 80, targetSizeKb: "" }); }}>Web preset</button>
             <button className="btn secondary" onClick={() => { setMode("compress"); setCompressOptions({ ...compressOptions, format: "auto", quality: 82, targetSizeKb: "200", maxDimension: "1600" }); }}>Email preset</button>
             {mode === "convert" && <button className="btn secondary" onClick={() => { setOptions({ ...options, format: "ico", icoSizes: [16,32,48] }); }}>Favicon preset</button>}
             <button className="btn secondary" onClick={() => { setMode("compress"); setCompressOptions({ ...compressOptions, format: "auto", quality: 95, targetSizeKb: "" }); }}>Max quality</button>
-          </div>
+          </div></details>
           {converted.length > 0 && <p className="notice ok">Batch total: {formatBytes(totalOriginal)} → {formatBytes(totalConverted)} · saved {formatBytes(totalSaved)}</p>}
           <div className="actions">
             <button className="btn" disabled={!items.length || busy} onClick={convertAll}>{busy ? "Processing…" : mode === "compress" ? `Compress ${items.length || ""} image${items.length === 1 ? "" : "s"}` : mode === "enhance" ? `Enhance ${items.length || ""} image${items.length === 1 ? "" : "s"}` : `Convert ${items.length || ""} to ${options.format.toUpperCase()}`}</button>

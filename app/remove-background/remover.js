@@ -2,7 +2,9 @@
 import { useEffect, useRef, useState } from "react";
 let sessionPromise = null;
 export default function Remover() {
-  const [status, setStatus] = useState("Add an image to start. First use downloads about 20 MB (model + engine), then it is cached.");
+  const [status, setStatus] = useState("Choose or drop a photo.");
+  const [modelCached, setModelCached] = useState(false);
+  useEffect(() => { try { setModelCached(localStorage.getItem("pixira-model-cached") === "1"); } catch {} }, []);
   const [result, setResult] = useState("");
   const [bg, setBg] = useState("transparent");
   const [softness, setSoftness] = useState(20);
@@ -94,7 +96,7 @@ export default function Remover() {
     <div className={drag ? "drop drag" : "drop"} onClick={() => fileRef.current?.click()}
       onDragOver={(e) => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)}
       onDrop={(e) => { e.preventDefault(); setDrag(false); run(e.dataTransfer.files?.[0]); }}>
-      <strong>Remove the background from your image</strong><span>PNG, JPG or WebP · or drop an image here, or press Ctrl+V to paste</span><button type="button" className="btn" onClick={(e) => { e.stopPropagation(); fileRef.current?.click(); }}>Choose an image</button><span>First use downloads about 20 MB, then it is cached. Nothing is uploaded.</span>
+      <strong>Remove the background from your image</strong><span>PNG, JPG or WebP · or drop an image here, or press Ctrl+V to paste</span><button type="button" className="btn" onClick={(e) => { e.stopPropagation(); fileRef.current?.click(); }}>Choose an image</button>{!modelCached && <span>First use downloads 20 MB, then it works offline.</span>}
     </div>
     <input ref={fileRef} type="file" aria-label="Choose an image to remove background" accept="image/png,image/jpeg,image/webp" hidden
       onChange={(e) => { run(e.target.files[0]); e.target.value = ""; }} />

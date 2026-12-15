@@ -1,17 +1,17 @@
 import Studio from "./studio";
 import WebAppSchema from "./webapp-schema";
 import { PHASE1_SLUGS, TOOLS } from "../lib/tools";
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata = { alternates: { canonical: "/" }, openGraph: { images: [{ url: "/og/home.png", width: 1200, height: 630 }] }, twitter: { card: "summary_large_image", images: ["/og/home.png"] } };
 export default function Home() {
   const faqs = [["Is Pixira really free?","Yes — convert, compress and enhance with batch ZIP download, no sign-up and no watermark."],["Do images leave my device?","No. Processing runs locally in your browser; Pixira has no image upload server."],["Which formats are supported?","PNG, JPG, WebP, GIF, BMP, SVG, AVIF, ICO and HEIC input, with PNG, JPG, WebP, GIF, ICO, BMP, AVIF and SVG-image output."],["Can I compress to an exact KB size?","Yes. Use the 50KB, 100KB or 200KB tools, or set a custom target in Compress."],["Does enhancement invent detail?","No tool can recover detail that was never captured. Pixira upscales with smoothing and sharpening to improve perceived clarity."]];
   const faqLd = { "@context":"https://schema.org","@type":"FAQPage",mainEntity:faqs.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}})) };
   return <><WebAppSchema />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
     <div className="hero"><div className="wrap">
-      <p className="eyebrow">Pixira · PNG · JPG · WebP · AVIF · HEIC · ICO</p>
-      <h1>Sharper images. <em>Smaller files.</em></h1>
-      <p className="lede">Convert, compress and enhance images right in your browser. Zero uploads, no sign-up, no watermark — batch processing and ZIP download included.</p>
-      <div className="hero-actions"><a className="btn" href="#converter">Start with your images</a><a className="btn secondary" href="/remove-background/">Remove background <span className="new-tag">New</span></a><a className="btn secondary" href="/heic-to-jpg/">Convert HEIC to JPG</a></div>
+      <p className="eyebrow">Sharper images. Smaller files.</p>
+      <h1>Free image converter, compressor and <em>background remover online</em></h1>
+      <p className="lede">Convert, compress, enhance and cut out backgrounds right in your browser. No uploads, no sign-up, no watermark.</p>
+      <div className="hero-actions"><a className="btn" href="#converter">Start with your images</a><a className="btn secondary" href="/remove-background/">Remove background</a><a className="btn secondary" href="/heic-to-jpg/">Convert HEIC to JPG</a></div>
       <ol className="steps"><li><strong>1</strong> Add images</li><li><strong>2</strong> Choose Convert, Compress or Enhance</li><li><strong>3</strong> Download one file or a ZIP</li></ol>
     </div></div>
     <section className="tool-grid-section"><div className="wrap">
@@ -19,7 +19,7 @@ export default function Home() {
       <div className="tool-grid">
         {[["Convert","PNG, JPG, WebP, AVIF and more","/?mode=convert#converter"],["Compress","Smaller files, exact KB targets","/?mode=compress#converter"],["Enhance","Upscale 2x and 3x, sharper","/?mode=enhance#converter"],["Remove background","Transparent PNG cutouts, AI on-device","/remove-background/"],["HEIC to JPG","iPhone photos, converted privately","/heic-to-jpg/"],["Favicon","PNG to ICO in every size","/convert/png-to-ico/"]].map(([title,text,href]) => (
           <a key={title} className={title === "Remove background" ? "tool-card highlight" : "tool-card"} href={href}>
-            <strong>{title}{title === "Remove background" && <span className="new-tag">New</span>}</strong><p>{text}</p><span aria-hidden="true">→</span>
+            <strong>{title}</strong><p>{text}</p><span aria-hidden="true">→</span>
           </a>))}
       </div>
     </div></section>
