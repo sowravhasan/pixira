@@ -1,0 +1,11 @@
+import { writeFileSync } from "fs";
+import { PHASE1_SLUGS, TOOLS } from "../lib/tools.js";
+const base = "https://pixira.pages.dev";
+const guides = [["JPG vs PNG vs WebP vs AVIF","jpg-vs-png-vs-webp-vs-avif"],["How to Compress an Image to an Exact KB Size","compress-image-to-exact-kb"],["How to Make a Favicon","how-to-make-a-favicon"],["Why Image Size Matters for Core Web Vitals","image-size-core-web-vitals"],["Is Online Image Conversion Safe?","is-online-image-conversion-safe"],["Can I Convert JPG to HEIC?","can-i-convert-jpg-to-heic"]];
+let out = "# Pixira\n> Free browser-based image converter, compressor, enhancer and background remover. Images never leave the user's device; no upload, no sign-up.\n\n## Tools\n";
+for (const t of TOOLS.filter(t => PHASE1_SLUGS.includes(t.slug))) out += `- [${t.h1}](${base}${t.path}): ${t.description}\n`;
+out += `- [Remove background online](${base}/remove-background/): Transparent PNG cutouts, AI runs on your device.\n\n## Guides\n`;
+for (const [title, slug] of guides) out += `- [${title}](${base}/guides/${slug}/): Pixira guide.\n`;
+out += `\n## Hubs\n- [Convert images](${base}/convert/): All conversion tools.\n- [Compress images](${base}/compress/): All compression tools.\n- [Enhance images](${base}/enhance/): All enhancement tools.\n\n## About\n- [About Pixira](${base}/about/): Who built Pixira and how it works.\n- [Privacy](${base}/privacy/): Local processing and privacy.\n- [Terms](${base}/terms/): Terms of use.\n- [Contact](${base}/contact/): Contact Pixira.\n`;
+writeFileSync(new URL("../public/llms.txt", import.meta.url), out);
+console.log("llms.txt generated");

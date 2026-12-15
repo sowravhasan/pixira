@@ -11,9 +11,18 @@ export default function Home() {
       <p className="eyebrow">Pixira · PNG · JPG · WebP · AVIF · HEIC · ICO</p>
       <h1>Sharper images. <em>Smaller files.</em></h1>
       <p className="lede">Convert, compress and enhance images right in your browser. Zero uploads, no sign-up, no watermark — batch processing and ZIP download included.</p>
-      <div className="hero-actions"><a className="btn" href="#converter">Start with your images</a><a className="btn secondary" href="/heic-to-jpg/">Convert HEIC to JPG</a></div>
+      <div className="hero-actions"><a className="btn" href="#converter">Start with your images</a><a className="btn secondary" href="/remove-background/">Remove background <span className="new-tag">New</span></a><a className="btn secondary" href="/heic-to-jpg/">Convert HEIC to JPG</a></div>
       <ol className="steps"><li><strong>1</strong> Add images</li><li><strong>2</strong> Choose Convert, Compress or Enhance</li><li><strong>3</strong> Download one file or a ZIP</li></ol>
     </div></div>
+    <section className="tool-grid-section"><div className="wrap">
+      <h2>What do you want to do?</h2>
+      <div className="tool-grid">
+        {[["Convert","PNG, JPG, WebP, AVIF and more","/?mode=convert#converter"],["Compress","Smaller files, exact KB targets","/?mode=compress#converter"],["Enhance","Upscale 2x and 3x, sharper","/?mode=enhance#converter"],["Remove background","Transparent PNG cutouts, AI on-device","/remove-background/"],["HEIC to JPG","iPhone photos, converted privately","/heic-to-jpg/"],["Favicon","PNG to ICO in every size","/convert/png-to-ico/"]].map(([title,text,href]) => (
+          <a key={title} className={title === "Remove background" ? "tool-card highlight" : "tool-card"} href={href}>
+            <strong>{title}{title === "Remove background" && <span className="new-tag">New</span>}</strong><p>{text}</p><span aria-hidden="true">→</span>
+          </a>))}
+      </div>
+    </div></section>
     <Studio />
     <section><div className="wrap">
       <h2>Why Pixira</h2>
@@ -34,7 +43,7 @@ export default function Home() {
       <h2>Who uses Pixira</h2>
       <p className="lede">Bloggers shrinking hero images for Core Web Vitals, e-commerce sellers preparing product photos, developers generating favicons and WebP assets, and students or job applicants fitting photos into strict portal size limits.</p>
       <h2>Frequently asked questions</h2>
-      {faqs.map(([q,a])=><div key={q}><h3>{q}</h3><p>{a}</p></div>)}
+      {faqs.map(([q,a])=><details key={q} className="faq"><summary>{q}</summary><p>{a}</p></details>)}
     </div></section>
   </>;
 }

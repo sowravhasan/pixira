@@ -1,8 +1,50 @@
 # Pixira
-> Free browser-based image converter, compressor and enhancer. Images never leave the user's device.
-- Home: https://pixira.pages.dev/
-- PNG to WebP: https://pixira.pages.dev/convert/png-to-webp/
-- HEIC to JPG: https://pixira.pages.dev/heic-to-jpg/
-- Compress image to 100KB: https://pixira.pages.dev/compress/image-to-100kb/
-- Upscale image: https://pixira.pages.dev/enhance/upscale-image/
-- Privacy: https://pixira.pages.dev/privacy/
+> Free browser-based image converter, compressor, enhancer and background remover. Images never leave the user's device; no upload, no sign-up.
+
+## Tools
+- [Convert PNG to WebP online](https://pixira.pages.dev/convert/png-to-webp/): Convert PNG to WebP in your browser for smaller web images with transparency. Free, private, batch and ZIP download.
+- [Convert JPG to PNG online](https://pixira.pages.dev/convert/jpg-to-png/): Convert JPG photos to PNG in your browser for editing, design work and lossless output. No uploads, no sign-up, batch supported.
+- [Convert WebP to JPG online](https://pixira.pages.dev/convert/webp-to-jpg/): Convert WebP images to widely compatible JPG files in your browser. Choose quality and background colour. Private and free.
+- [Convert WebP to PNG online](https://pixira.pages.dev/convert/webp-to-png/): Convert WebP to PNG with transparency preserved, entirely in your browser. Free batch conversion with ZIP download.
+- [Convert PNG to JPG online](https://pixira.pages.dev/convert/png-to-jpg/): Convert PNG to JPG for smaller photo files and wider compatibility. Set quality and background colour in your browser.
+- [Convert JPG to WebP online](https://pixira.pages.dev/convert/jpg-to-webp/): Convert JPG to WebP for faster websites and smaller files, with quality control and batch ZIP download. No uploads.
+- [Convert PNG to ICO favicon](https://pixira.pages.dev/convert/png-to-ico/): Create a favicon ICO from PNG at 16, 32, 48, 64, 128 or 256 pixels. Free browser-based favicon generator, no upload.
+- [Convert SVG to PNG online](https://pixira.pages.dev/convert/svg-to-png/): Rasterise SVG logos and icons to PNG at your chosen size in the browser. Transparent background supported, no uploads.
+- [Convert AVIF to JPG online](https://pixira.pages.dev/convert/avif-to-jpg/): Convert AVIF images to compatible JPG files in your browser with quality control. Free, private and batch ready.
+- [Convert GIF to PNG online](https://pixira.pages.dev/convert/gif-to-png/): Extract a still PNG from a GIF image in your browser. Free, private, with batch conversion and ZIP download.
+- [Convert HEIC to JPG online](https://pixira.pages.dev/heic-to-jpg/): Convert iPhone HEIC photos to JPG in your browser. Private, free, batch supported and no server upload.
+- [Convert HEIC to PNG online](https://pixira.pages.dev/heic-to-png/): Convert HEIC photos to lossless PNG in your browser for editing and design. Free, private and batch ready.
+- [Compress JPG images online](https://pixira.pages.dev/compress/compress-jpg/): Compress JPG photos to a smaller size while keeping them visually sharp. Target KB mode, batch and ZIP, no uploads.
+- [Compress image to 100KB](https://pixira.pages.dev/compress/image-to-100kb/): Reduce an image to about 100KB for forms, portals and uploads. Target-size compression in your browser, no sign-up.
+- [Upscale images online](https://pixira.pages.dev/enhance/upscale-image/): Upscale images 2× or 3× in your browser with sharpening and colour controls. Free, private, no watermark.
+- [Convert JPG to AVIF online](https://pixira.pages.dev/convert/jpg-to-avif/): Convert JPG to AVIF free in your browser. No upload, no sign-up, batch conversion and ZIP download with Pixira.
+- [Convert PNG to AVIF online](https://pixira.pages.dev/convert/png-to-avif/): Convert PNG to AVIF free in your browser. No upload, no sign-up, batch conversion and ZIP download with Pixira.
+- [Convert HEIC to WebP online](https://pixira.pages.dev/convert/heic-to-webp/): Convert HEIC to WebP free in your browser. No upload, no sign-up, batch conversion and ZIP download with Pixira.
+- [Convert GIF to JPG online](https://pixira.pages.dev/convert/gif-to-jpg/): Convert GIF to JPG free in your browser. No upload, no sign-up, batch conversion and ZIP download with Pixira.
+- [Convert BMP to JPG online](https://pixira.pages.dev/convert/bmp-to-jpg/): Convert BMP to JPG free in your browser. No upload, no sign-up, batch conversion and ZIP download with Pixira.
+- [Convert BMP to PNG online](https://pixira.pages.dev/convert/bmp-to-png/): Convert BMP to PNG free in your browser. No upload, no sign-up, batch conversion and ZIP download with Pixira.
+- [Convert SVG to JPG online](https://pixira.pages.dev/convert/svg-to-jpg/): Convert SVG to JPG free in your browser. No upload, no sign-up, batch conversion and ZIP download with Pixira.
+- [Convert ICO to PNG online](https://pixira.pages.dev/convert/ico-to-png/): Convert ICO to PNG free in your browser. No upload, no sign-up, batch conversion and ZIP download with Pixira.
+- [Convert JPG to ICO online](https://pixira.pages.dev/convert/jpg-to-ico/): Convert JPG to ICO free in your browser. No upload, no sign-up, batch conversion and ZIP download with Pixira.
+- [Convert PNG to GIF online](https://pixira.pages.dev/convert/png-to-gif/): Convert PNG to GIF free in your browser. No upload, no sign-up, batch conversion and ZIP download with Pixira.
+- [Convert AVIF to PNG online](https://pixira.pages.dev/convert/avif-to-png/): Convert AVIF to PNG free in your browser for editing and compatibility. No upload, batch and ZIP download.
+- [Remove background online](https://pixira.pages.dev/remove-background/): Transparent PNG cutouts, AI runs on your device.
+
+## Guides
+- [JPG vs PNG vs WebP vs AVIF](https://pixira.pages.dev/guides/jpg-vs-png-vs-webp-vs-avif/): Pixira guide.
+- [How to Compress an Image to an Exact KB Size](https://pixira.pages.dev/guides/compress-image-to-exact-kb/): Pixira guide.
+- [How to Make a Favicon](https://pixira.pages.dev/guides/how-to-make-a-favicon/): Pixira guide.
+- [Why Image Size Matters for Core Web Vitals](https://pixira.pages.dev/guides/image-size-core-web-vitals/): Pixira guide.
+- [Is Online Image Conversion Safe?](https://pixira.pages.dev/guides/is-online-image-conversion-safe/): Pixira guide.
+- [Can I Convert JPG to HEIC?](https://pixira.pages.dev/guides/can-i-convert-jpg-to-heic/): Pixira guide.
+
+## Hubs
+- [Convert images](https://pixira.pages.dev/convert/): All conversion tools.
+- [Compress images](https://pixira.pages.dev/compress/): All compression tools.
+- [Enhance images](https://pixira.pages.dev/enhance/): All enhancement tools.
+
+## About
+- [About Pixira](https://pixira.pages.dev/about/): Who built Pixira and how it works.
+- [Privacy](https://pixira.pages.dev/privacy/): Local processing and privacy.
+- [Terms](https://pixira.pages.dev/terms/): Terms of use.
+- [Contact](https://pixira.pages.dev/contact/): Contact Pixira.

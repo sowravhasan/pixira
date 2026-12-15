@@ -1,18 +1,22 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import JSZip from "jszip";
+import CompareSlider from "../components/CompareSlider";
 import { OUTPUT_FORMATS, compressImage, convertImage, enhanceImage, formatBytes, loadImage } from "../lib/convert";
 
 const ACCEPT = "image/png,image/jpeg,image/webp,image/gif,image/bmp,image/svg+xml,image/avif,image/x-icon,image/heic,image/heif,.png,.jpg,.jpeg,.webp,.gif,.bmp,.svg,.avif,.ico,.heic,.heif";
 const MAX_FILES = 50;
 const MAX_FILE_SIZE = 50 * 1024 * 1024;
 
-export default function Studio({ initialMode = "convert", presetFormat = "webp", targetKb = "", heading = "Pixira studio" }) {
+const ACCEPT_BY_FORMAT = { png:"image/png,.png", jpg:"image/jpeg,.jpg,.jpeg", webp:"image/webp,.webp", gif:"image/gif,.gif", bmp:"image/bmp,.bmp", svg:"image/svg+xml,.svg", avif:"image/avif,.avif", ico:"image/x-icon,.ico", heic:"image/heic,image/heif,.heic,.heif" };
+export default function Studio({ initialMode = "convert", presetFormat = "webp", targetKb = "", heading = "Pixira studio", inputFormat = "" }) {
+  const accept = ACCEPT_BY_FORMAT[inputFormat] || ACCEPT;
   const [items, setItems] = useState([]);
   const [drag, setDrag] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [mode, setMode] = useState(initialMode);
+  useEffect(() => { const m = new URLSearchParams(window.location.search).get("mode"); if (["convert","compress","enhance"].includes(m)) setMode(m); }, []);
   const [compare, setCompare] = useState(50);
   const [compressOptions, setCompressOptions] = useState({
     format: initialMode === "compress" && ["jpg","png","webp"].includes(presetFormat) ? presetFormat : "auto", quality: 88, targetSizeKb: targetKb, maxDimension: "", background: "#ffffff",
@@ -28,7 +32,7 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
     keepAspect: true,
     background: "#ffffff",
     backgroundMode: "auto",
-    icoSize: 256,
+    icoSize: 256, icoSizes: [16, 32, 48],
   });
   const inputRef = useRef(null);
 
@@ -158,12 +162,12 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
             onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") inputRef.current?.click(); }}
           >
             <strong>Drop images here, or click to browse</strong>
-            <span>PNG, JPG, WebP, GIF, BMP, SVG, AVIF, ICO or HEIC · up to 50 files · 50 MB each</span>
+            <span>{inputFormat ? `${inputFormat.toUpperCase()} files only` : "PNG, JPG, WebP, GIF, BMP, SVG, AVIF, ICO or HEIC"} · up to 50 files · 50 MB each</span>
           </div>
           <input
             ref={inputRef}
             type="file"
-            accept={ACCEPT}
+            accept={accept}
             multiple
             style={{ display: "none" }}
             onChange={(e) => {
@@ -198,8 +202,8 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
                 <input id="targetSize" type="number" min="5" placeholder="e.g. 200" value={compressOptions.targetSizeKb} onChange={(e) => setCompressOptions({ ...compressOptions, targetSizeKb: e.target.value })} /></div>
               <div><label htmlFor="maxDimension">Max width/height px, optional</label>
                 <input id="maxDimension" type="number" min="64" placeholder="Keep original" value={compressOptions.maxDimension} onChange={(e) => setCompressOptions({ ...compressOptions, maxDimension: e.target.value })} /></div>
-              <div><label htmlFor="compressBackground">Background if transparency is removed</label>
-                <input id="compressBackground" type="color" value={compressOptions.background} onChange={(e) => setCompressOptions({ ...compressOptions, background: e.target.value })} /></div>
+              {compressOptions.format === "jpg" && <div><label htmlFor="compressBackground">Background for transparent areas (JPG has no transparency)</label>
+                <input id="compressBackground" type="color" value={compressOptions.background} onChange={(e) => setCompressOptions({ ...compressOptions, background: e.target.value })} /></div>}
               <div className="preset-row">
                 <button className="btn secondary" onClick={() => setCompressOptions({ ...compressOptions, quality: 92, format: "auto" })}>High quality</button>
                 <button className="btn secondary" onClick={() => setCompressOptions({ ...compressOptions, quality: 82, format: "auto" })}>Balanced</button>
@@ -241,18 +245,15 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
               <select id="format" value={options.format} onChange={(e) => setOptions({ ...options, format: e.target.value })}>
                 {OUTPUT_FORMATS.map((f) => <option key={f.value} value={f.value}>{f.label} — {f.note}</option>)}
               </select></div>
-            <div><label htmlFor="quality">Quality: {options.quality}%</label>
-              <input id="quality" type="range" min="10" max="100" value={options.quality} onChange={(e) => setOptions({ ...options, quality: e.target.value })} /></div>
+            {["jpg","webp","avif"].includes(options.format) && <div><label htmlFor="quality">Quality: {options.quality}%</label>
+              <input id="quality" type="range" min="10" max="100" value={options.quality} onChange={(e) => setOptions({ ...options, quality: e.target.value })} /></div>}
             <div><label htmlFor="width">Width px, optional</label>
               <input id="width" type="number" min="1" placeholder="Original" value={options.width} onChange={(e) => setOptions({ ...options, width: e.target.value })} /></div>
             <div><label htmlFor="height">Height px, optional</label>
               <input id="height" type="number" min="1" placeholder="Original" value={options.height} onChange={(e) => setOptions({ ...options, height: e.target.value })} /></div>
-            <div><label htmlFor="background">Background for JPG/GIF/BMP</label>
-              <input id="background" type="color" value={options.background} onChange={(e) => setOptions({ ...options, background: e.target.value })} /></div>
-            <div><label htmlFor="icoSize">ICO size</label>
-              <select id="icoSize" value={options.icoSize} onChange={(e) => setOptions({ ...options, icoSize: e.target.value })}>
-                {[16,24,32,48,64,128,256].map((s) => <option key={s} value={s}>{s} × {s}</option>)}
-              </select></div>
+            {["jpg","bmp","gif"].includes(options.format) && <div><label htmlFor="background">Background for transparent areas</label>
+              <input id="background" type="color" value={options.background} onChange={(e) => setOptions({ ...options, background: e.target.value })} /></div>}
+            {options.format === "ico" && <div><label>ICO sizes in one file</label><div className="preset-row">{[16,24,32,48,64,128,256].map((size) => <label key={size} className="check"><input type="checkbox" checked={(options.icoSizes||[]).includes(size)} onChange={(e)=>{const next=e.target.checked?[...(options.icoSizes||[]),size]:(options.icoSizes||[]).filter(x=>x!==size); setOptions({...options, icoSizes: next.length?next:[16]});}} /> {size}</label>)}</div></div>}
             <label className="check"><input type="checkbox" checked={options.keepAspect} onChange={(e) => setOptions({ ...options, keepAspect: e.target.checked })} /> Keep aspect ratio</label>
             <div><label>Batch</label><div>{items.length} files · {formatBytes(totalOriginal)}{converted.length ? ` → ${formatBytes(totalConverted)}` : ""}</div></div>
           </div>}
@@ -260,7 +261,7 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
           <div className="preset-row" aria-label="One-click presets">
             <button className="btn secondary" onClick={() => { setMode("compress"); setCompressOptions({ ...compressOptions, format: "auto", quality: 80, targetSizeKb: "" }); }}>Web preset</button>
             <button className="btn secondary" onClick={() => { setMode("compress"); setCompressOptions({ ...compressOptions, format: "auto", quality: 82, targetSizeKb: "200", maxDimension: "1600" }); }}>Email preset</button>
-            <button className="btn secondary" onClick={() => { setMode("convert"); setOptions({ ...options, format: "ico", icoSize: 256 }); }}>Favicon preset</button>
+            {mode === "convert" && <button className="btn secondary" onClick={() => { setOptions({ ...options, format: "ico", icoSizes: [16,32,48] }); }}>Favicon preset</button>}
             <button className="btn secondary" onClick={() => { setMode("compress"); setCompressOptions({ ...compressOptions, format: "auto", quality: 95, targetSizeKb: "" }); }}>Max quality</button>
           </div>
           {converted.length > 0 && <p className="notice ok">Batch total: {formatBytes(totalOriginal)} → {formatBytes(totalConverted)} · saved {formatBytes(totalSaved)}</p>}
@@ -272,7 +273,7 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
           {message && <div className="notice ok">{message}</div>}
           {mode === "convert" && options.format === "jpg" && <div className="notice">JPG does not support transparency. Transparent areas will use your selected background colour.</div>}
           {mode === "convert" && options.format === "gif" && <div className="notice">GIF output is a single-frame GIF. Animated GIF input will be converted from its first visible frame in this browser version.</div>}
-          {mode === "convert" && options.format === "svg" && <div className="notice">SVG output wraps the raster image inside an SVG file. It does not trace a photo into true vector shapes.</div>}
+          
 
           {mode === "compress" && <div className="notice">Smart compression keeps images visually high quality at a much smaller size by using WebP/JPG encoding, removing metadata, optional resizing, and target-size quality search. Truly lossless size reduction is limited; PNG mode is lossless but usually larger.</div>}
           {mode === "enhance" && <div className="notice">Enhancement upscales with high-quality smoothing, then applies sharpening, contrast, colour and brightness. It improves perceived clarity, but cannot invent real detail that was never in the original photo.</div>}
@@ -286,16 +287,10 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
                   {converted[0].result.savedPercent > 0 ? ` · ${converted[0].result.savedPercent}% smaller` : ""}
                   {converted[0].result.qualityUsed ? ` · quality ${converted[0].result.qualityUsed}%` : ""}
                 </p>
-                <label htmlFor="compare">Compare slider: {compare}%</label>
-                <input id="compare" type="range" min="0" max="100" value={compare} onChange={(e) => setCompare(e.target.value)} />
+                {converted[0].result.blob.size > converted[0].file.size && <p className="notice">This result is larger than the original. Keep the original, or try a smaller quality setting.</p>}
               </div>
-              <div className="compare-stage">
-                <img src={converted[0].preview} alt="Original" />
-                <div className="compare-after" style={{ width: `${compare}%` }}>
-                  <img src={converted[0].result.url} alt="Processed" />
-                </div>
-                <span className="compare-label left">After</span><span className="compare-label right">Before</span>
-              </div>
+              <CompareSlider before={converted[0].preview} after={converted[0].result.url}
+                caption={`${converted[0].file.name} · ${formatBytes(converted[0].file.size)} to ${formatBytes(converted[0].result.blob.size)}`} />
             </div>
           )}
 

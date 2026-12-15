@@ -15,3 +15,6 @@ Not verified: Lighthouse/PageSpeed (run after deploy), live curl trailing-slash 
 - Mobile menu: hamburger <=900px with aria-expanded/controls, Escape/link/resize close, body scroll lock, one-row header, logo 36px/28px, safe-area padding, scroll-margin for #converter.
 - Light only: color-scheme:light, no theme toggle/logic; one-time localStorage cleanup for the old key remains.
 - Drop-zone helper lists HEIC. Build and link crawl verified after changes.
+- Phase A: footer contrast fixed (#FAF5EF text/links underlined, #FF8F80 accent on dark), llms.txt in llmstxt.org format, home title updated, conditional controls (quality only lossy, background only JPG/BMP/GIF or compress JPG, ICO size only ICO, favicon preset only in Convert), SVG wrapper output removed from UI.
+- Not yet in Phase A delivery: multi-resolution ICO checkboxes, per-category OG images, Lighthouse/Agentic scores (not measured here).
+- UI audit phases: homepage background-remover visibility (hero action, tool grid, header), container/prose layout fix, FAQ accordions, 44px targets, table scroll, reduced motion.

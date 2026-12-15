@@ -92,3 +92,8 @@ and the same project can later take a custom domain.
 
 Live project: Pixira (`pixira.pages.dev`). The old pixora-image-studio Pages project should serve a 301 `_redirects` to pixira.pages.dev.
 Built by Sowrav Hasan — https://sowravhasan.pages.dev
+
+
+## Background remover licenses
+- U²-Net small (u2netp.onnx) model: Apache-2.0, by Xuebin Qin et al. (xuebinqin/U-2-Net), ONNX export via rembg. Commercial use permitted.
+- onnxruntime-web 1.31.1: MIT, Microsoft.
