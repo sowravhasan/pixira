@@ -279,18 +279,27 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
           {mode === "enhance" && <div className="notice">Enhancement upscales with high-quality smoothing, then applies sharpening, contrast, colour and brightness. It improves perceived clarity, but cannot invent real detail that was never in the original photo.</div>}
 
           {converted.length > 0 && (
-            <div className="compare panel">
-              <div>
-                <p className="eyebrow">Before / after</p>
-                <h3>{converted[0].file.name}</h3>
-                <p className="muted">{formatBytes(converted[0].file.size)} → {formatBytes(converted[0].result.blob.size)}
-                  {converted[0].result.savedPercent > 0 ? ` · ${converted[0].result.savedPercent}% smaller` : ""}
-                  {converted[0].result.qualityUsed ? ` · quality ${converted[0].result.qualityUsed}%` : ""}
-                </p>
-                {converted[0].result.blob.size > converted[0].file.size && <p className="notice">This result is larger than the original. Keep the original, or try a smaller quality setting.</p>}
-              </div>
-              <CompareSlider before={converted[0].preview} after={converted[0].result.url}
-                caption={`${converted[0].file.name} · ${formatBytes(converted[0].file.size)} to ${formatBytes(converted[0].result.blob.size)}`} />
+            <div className="panel">
+              <CompareSlider
+                before={converted[0].preview}
+                after={converted[0].result.url}
+                beforeInfo={{
+                  name: converted[0].file.name,
+                  size: converted[0].file.size,
+                  width: converted[0].width,
+                  height: converted[0].height,
+                  format: (converted[0].file.name.split(".").pop() || "").toLowerCase(),
+                }}
+                afterInfo={{
+                  size: converted[0].result.blob.size,
+                  width: converted[0].result.width,
+                  height: converted[0].result.height,
+                  format: (converted[0].result.filename.split(".").pop() || "").toLowerCase(),
+                }}
+                download={{ href: converted[0].result.url, filename: converted[0].result.filename }}
+                keepOriginal={{ href: converted[0].preview, filename: converted[0].file.name }}
+                onRemove={() => setItems(items.filter((i) => i.id !== converted[0].id))}
+              />
             </div>
           )}
 

@@ -1,11 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import CompareSlider from "../../components/CompareSlider";
 let sessionPromise = null;
 export default function Remover() {
   const [status, setStatus] = useState("Choose or drop a photo.");
   const [modelCached, setModelCached] = useState(false);
   useEffect(() => { try { setModelCached(localStorage.getItem("pixira-model-cached") === "1"); } catch {} }, []);
   const [result, setResult] = useState("");
+  const [original, setOriginal] = useState(null);
   const [bg, setBg] = useState("transparent");
   const [softness, setSoftness] = useState(20);
   const [cleanup, setCleanup] = useState(-1);
@@ -61,6 +63,10 @@ export default function Remover() {
       const session = await sessionPromise;
       setStatus("Finding the subject…");
       const bmp = await createImageBitmap(file);
+      setOriginal((prev) => {
+        if (prev?.url) URL.revokeObjectURL(prev.url);
+        return { url: URL.createObjectURL(file), name: file.name, size: file.size, width: bmp.width, height: bmp.height, format: (file.name.split(".").pop() || "").toLowerCase() };
+      });
       const size = 320;
       const c = document.createElement("canvas"); c.width = size; c.height = size;
       const ctx = c.getContext("2d"); ctx.drawImage(bmp, 0, 0, size, size);
@@ -115,7 +121,21 @@ export default function Remover() {
           onChange={(e) => { setSoftness(e.target.value); composite(bg, Number(e.target.value)); }} /></div>
     </div>}
     <p className="notice" role="status">{status}</p>
-    {result && <div><img src={result} alt="Image with background removed" style={{maxWidth:"100%",background:"repeating-conic-gradient(#ddd 0% 25%, #fff 0% 50%) 0 0/24px 24px"}} />
-      <p><a className="btn" href={result} download="pixira-no-background.png">Download PNG</a></p></div>}
+    {result && original && <div className="panel">
+      <CompareSlider
+        before={original.url}
+        after={result}
+        beforeInfo={original}
+        afterInfo={{
+          size: Math.round((result.length - result.indexOf(",") - 1) * 0.75),
+          width: original.width,
+          height: original.height,
+          format: "png",
+        }}
+        download={{ href: result, filename: "pixira-no-background.png", label: "Download PNG" }}
+        transparentHint={bg === "transparent"}
+        onRemove={() => { setResult(""); setOriginal((prev) => { if (prev?.url) URL.revokeObjectURL(prev.url); return null; }); setStatus("Choose or drop a photo."); }}
+      />
+    </div>}
   </div></section>;
 }

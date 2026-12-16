@@ -1,0 +1,8 @@
+# Pixira Robots.txt
+# https://pixira.pages.dev/
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://pixira.pages.dev/sitemap.xml
