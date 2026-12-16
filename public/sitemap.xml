@@ -211,4 +211,19 @@
     <lastmod>2026-12-15T00:00:00.000Z</lastmod>
   </url>
 
+  <url>
+    <loc>https://pixira.pages.dev/resize-image/</loc>
+    <lastmod>2026-12-16T00:00:00.000Z</lastmod>
+  </url>
+
+  <url>
+    <loc>https://pixira.pages.dev/crop-image/</loc>
+    <lastmod>2026-12-16T00:00:00.000Z</lastmod>
+  </url>
+
+  <url>
+    <loc>https://pixira.pages.dev/rotate-image/</loc>
+    <lastmod>2026-12-16T00:00:00.000Z</lastmod>
+  </url>
+
 </urlset>

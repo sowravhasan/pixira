@@ -2,26 +2,27 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import CompareSlider from "../components/CompareSlider";
 import { OUTPUT_FORMATS, compressImage, convertImage, enhanceImage, formatBytes, loadImage } from "../lib/convert";
+import { detectFormat } from "../lib/formats";
 
 const ACCEPT = "image/png,image/jpeg,image/webp,image/gif,image/bmp,image/svg+xml,image/avif,image/x-icon,image/heic,image/heif,.png,.jpg,.jpeg,.webp,.gif,.bmp,.svg,.avif,.ico,.heic,.heif";
 const MAX_FILES = 50;
 const MAX_FILE_SIZE = 50 * 1024 * 1024;
 
 const ACCEPT_BY_FORMAT = { png:"image/png,.png", jpg:"image/jpeg,.jpg,.jpeg", webp:"image/webp,.webp", gif:"image/gif,.gif", bmp:"image/bmp,.bmp", svg:"image/svg+xml,.svg", avif:"image/avif,.avif", ico:"image/x-icon,.ico", heic:"image/heic,image/heif,.heic,.heif" };
-export default function Studio({ initialMode = "convert", presetFormat = "webp", targetKb = "", heading = "Pixira studio", inputFormat = "" }) {
+export default function Studio({ initialMode = "convert", presetFormat = "webp", targetKb = "", heading = "Add your images", inputFormat = "" }) {
   const accept = ACCEPT_BY_FORMAT[inputFormat] || ACCEPT;
   const [items, setItems] = useState([]);
   const [drag, setDrag] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(""); const [warning, setWarning] = useState(""); const cancelRef = useRef(false); const [progress, setProgress] = useState(null);
   const [mode, setMode] = useState(initialMode);
   useEffect(() => { const m = new URLSearchParams(window.location.search).get("mode"); if (["convert","compress","enhance"].includes(m)) setMode(m); }, []);
-  const [compare, setCompare] = useState(50);
+  const [compare, setCompare] = useState(50); const [selectedId, setSelectedId] = useState(null);
   const [compressOptions, setCompressOptions] = useState({
     format: initialMode === "compress" && ["jpg","png","webp"].includes(presetFormat) ? presetFormat : "auto", quality: 88, targetSizeKb: targetKb, maxDimension: "", background: "#ffffff",
   });
   const [enhanceOptions, setEnhanceOptions] = useState({
-    format: "webp", quality: 95, scale: ["1","2","3"].includes(String(presetFormat)) ? Number(presetFormat) : 2, sharpness: 35, contrast: 12, saturation: 10, brightness: 0, background: "#ffffff",
+    format: "png", quality: 95, scale: ["1","2","3"].includes(String(presetFormat)) ? Number(presetFormat) : 2, sharpness: 35, contrast: 12, saturation: 10, brightness: 0, background: "#ffffff",
   });
   const [options, setOptions] = useState({
     format: ["png","jpg","webp","gif","ico","bmp","avif","svg"].includes(presetFormat) ? presetFormat : "webp",
@@ -35,12 +36,21 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
   });
   const inputRef = useRef(null);
 
-  const converted = items.filter((i) => i.result);
+  const converted = items.filter((i) => i.result); const selected = converted.find(i=>i.id===selectedId) || converted[0];
   const totalOriginal = useMemo(() => items.reduce((sum, i) => sum + i.file.size, 0), [items]);
   const totalConverted = useMemo(() => converted.reduce((sum, i) => sum + i.result.blob.size, 0), [converted]);
 
   async function addFiles(fileList) {
-    const files = [...fileList].slice(0, MAX_FILES);
+    let files = [...fileList].slice(0, MAX_FILES);
+    if (inputFormat) {
+      const accepted=[]; const rejected=[];
+      for (const f of files) { const fmt=await detectFormat(f); if (fmt===inputFormat) accepted.push(f); else rejected.push(`${f.name} (${fmt.toUpperCase()})`); }
+      if (rejected.length) setWarning(`${rejected.length} file${rejected.length===1?" was":"s were"} not added: ${rejected.join(", ")}. This page only accepts ${inputFormat.toUpperCase()}.`);
+      else setWarning("");
+      files=accepted;
+    }
+    const seen=new Set(items.map(i=>`${i.file.name}-${i.file.size}-${i.file.lastModified}`));
+    files=files.filter(f=>{const k=`${f.name}-${f.size}-${f.lastModified}`; if(seen.has(k))return false; seen.add(k); return true;});
     const next = [];
     for (const file of files) {
       const item = {
@@ -83,10 +93,10 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
   }
 
   async function convertAll() {
-    setBusy(true);
+    cancelRef.current=false; setBusy(true);
     setMessage(mode === "compress" ? "Optimising in your browser…" : mode === "enhance" ? "Enhancing in your browser…" : "Converting in your browser…");
     const updated = [];
-    for (let index = 0; index < items.length; index++) {
+    for (let index = 0; index < items.length; index++) { if(cancelRef.current) break; setProgress({done:index,total:items.length});
       setMessage(`Processing ${index + 1} of ${items.length}: ${items[index].file.name} — one at a time so large batches stay stable.`);
       const done = await convertOne(items[index]);
       if (items[index].result?.url && done.result?.url !== items[index].result.url) URL.revokeObjectURL(items[index].result.url);
@@ -96,20 +106,19 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
     setItems(updated);
     const ok = updated.filter((i) => i.result).length;
     setMessage(ok ? `${ok} image${ok === 1 ? "" : "s"} processed. Download individually or as a ZIP.` : "No images could be processed. Check the errors below.");
-    setBusy(false);
+    setProgress(null); setBusy(false);
   }
 
   async function downloadZip() {
     const { default: JSZip } = await import("jszip");
     const zip = new JSZip();
-    converted.forEach((item) => zip.file(item.result.filename, item.result.blob));
+    const used=new Set(); converted.forEach((item)=>{let name=item.result.filename; if(used.has(name)){const dot=name.lastIndexOf("."); let n=2; while(used.has(`${name.slice(0,dot)} (${n})${name.slice(dot)}`))n++; name=`${name.slice(0,dot)} (${n})${name.slice(dot)}`;} used.add(name); zip.file(name,item.result.blob);});
     const blob = await zip.generateAsync({ type: "blob" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
     a.download = `${mode}-images.zip`;
-    a.click();
-    URL.revokeObjectURL(url);
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),10000);
   }
 
   function clearAll() {
@@ -125,7 +134,7 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem("pixira-settings") || "null");
-      if (saved && !targetKb) { setOptions((o) => ({ ...o, ...saved.options })); setCompressOptions((o) => ({ ...o, ...saved.compressOptions })); }
+      if (saved) { const {format:_f,...rest}=saved.options||{}; setOptions((o)=>({...o,...rest,format:o.format})); const {format:_cf,...crest}=saved.compressOptions||{}; setCompressOptions((o)=>({...o,...crest,format:o.format})); }
     } catch {}
     const onPaste = (e) => { const files = [...(e.clipboardData?.files || [])]; if (files.length) addFiles(files); };
     const onDrop = (e) => { e.preventDefault(); if (e.dataTransfer?.files?.length) addFiles(e.dataTransfer.files); };
@@ -135,7 +144,7 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
     window.addEventListener("dragover", onDrag);
     return () => { window.removeEventListener("paste", onPaste); window.removeEventListener("drop", onDrop); window.removeEventListener("dragover", onDrag); };
   }, []);
-  useEffect(() => { try { localStorage.setItem("pixira-settings", JSON.stringify({ options, compressOptions })); } catch {} }, [options, compressOptions]);
+  useEffect(() => { try { localStorage.setItem("pixira-settings", JSON.stringify({ options:{...options,format:undefined}, compressOptions:{...compressOptions,format:undefined} })); } catch {} }, [options, compressOptions]);
 
   function addSample() {
     const canvas = document.createElement("canvas"); canvas.width = 1200; canvas.height = 800;
@@ -146,18 +155,18 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
     ctx.font = "42px Georgia"; ctx.fillText("Sharper images. Smaller files.", 94, 440);
     canvas.toBlob((blob) => addFiles([new File([blob], "pixira-sample.png", { type: "image/png" })]), "image/png");
   }
-  const totalSaved = converted.reduce((sum, i) => sum + Math.max(0, i.file.size - i.result.blob.size), 0);
+  const settingsChanged = converted.length>0; const totalSaved = converted.reduce((sum, i) => sum + Math.max(0, i.file.size - i.result.blob.size), 0);
 
   return (
         <section id="converter"><div className="wrap">
-          <h2>{heading}</h2><p className="privacy-badge">Private: files stay on your device.</p>
+          <h2>{heading}</h2><p className="privacy-badge">Private: files stay on your device.</p>{warning && <p role="alert" aria-live="assertive" className="notice">{warning} <button className="linklike" onClick={()=>setWarning("")}>Dismiss</button></p>}{progress && <p role="status" aria-live="polite">Processing {progress.done+1} of {progress.total} <button className="linklike" onClick={()=>{cancelRef.current=true;}}>Cancel</button></p>}
           <details className="formats-disclosure"><summary>Supported formats</summary><p className="muted">Input: PNG, JPG, WebP, GIF, BMP, SVG, AVIF, ICO and HEIC. Maximum 50 files, 50 MB each.</p></details><p><button className="linklike" onClick={addSample}>Try a demo image</button></p>
           <div
             className={`drop ${drag ? "drag" : ""}`}
             onClick={() => inputRef.current?.click()}
             onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
             onDragLeave={() => setDrag(false)}
-            onDrop={(e) => { e.preventDefault(); setDrag(false); addFiles(e.dataTransfer.files); }}
+            onDrop={(e) => { e.preventDefault(); e.stopPropagation(); setDrag(false); addFiles(e.dataTransfer.files); }}
             role="button" tabIndex="0"
             onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") inputRef.current?.click(); }}
           >
@@ -180,7 +189,7 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
             {[
               ["convert", "01 · Convert", "PNG, JPG, WebP, GIF, ICO and more"],
               ["compress", "02 · Compress", "Smaller file, visually high quality"],
-              ["enhance", "03 · Enhance", "Sharper, richer, larger output"],
+              ["enhance", "03 · Enhance", "Sharpen & upscale (smooth), no AI"],
             ].map(([value, title, text]) => (
               <button key={value} role="tab" aria-selected={mode === value} className={mode === value ? "active" : ""} onClick={() => setMode(value)}>
                 <strong>{title}</strong><span>{text}</span>
@@ -281,24 +290,24 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
           {converted.length > 0 && (
             <div className="panel">
               <CompareSlider
-                before={converted[0].preview}
-                after={converted[0].result.url}
+                before={selected.preview}
+                after={selected.result.url}
                 beforeInfo={{
-                  name: converted[0].file.name,
-                  size: converted[0].file.size,
-                  width: converted[0].width,
-                  height: converted[0].height,
-                  format: (converted[0].file.name.split(".").pop() || "").toLowerCase(),
+                  name: selected.file.name,
+                  size: selected.file.size,
+                  width: selected.width,
+                  height: selected.height,
+                  format: (selected.file.name.split(".").pop() || "").toLowerCase(),
                 }}
                 afterInfo={{
-                  size: converted[0].result.blob.size,
-                  width: converted[0].result.width,
-                  height: converted[0].result.height,
-                  format: (converted[0].result.filename.split(".").pop() || "").toLowerCase(),
+                  size: selected.result.blob.size,
+                  width: selected.result.width,
+                  height: selected.result.height,
+                  format: (selected.result.filename.split(".").pop() || "").toLowerCase(),
                 }}
-                download={{ href: converted[0].result.url, filename: converted[0].result.filename }}
-                keepOriginal={{ href: converted[0].preview, filename: converted[0].file.name }}
-                onRemove={() => setItems(items.filter((i) => i.id !== converted[0].id))}
+                download={{ href: selected.result.url, filename: selected.result.filename }}
+                keepOriginal={{ href: selected.preview, filename: selected.file.name }}
+                onRemove={() => setItems(items.filter((i) => i.id !== selected.id))}
               />
             </div>
           )}

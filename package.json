@@ -16,7 +16,18 @@
     "start": "next start",
     "prebuild": "node scripts/generate-llms.mjs && node scripts/copy-ort.mjs",
     "check:seo": "node scripts/check-seo.mjs",
-    "predev": "node scripts/copy-ort.mjs"
+    "predev": "node scripts/copy-ort.mjs",
+    "test": "node tests/formats.test.mjs"
   },
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "browserslist": [
+    "last 2 Chrome versions",
+    "last 2 Edge versions",
+    "last 2 Firefox versions",
+    "last 2 Safari versions",
+    "not dead"
+  ]
 }

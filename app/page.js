@@ -7,7 +7,7 @@ export default function Home() {
   const faqLd = { "@context":"https://schema.org","@type":"FAQPage",mainEntity:faqs.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}})) };
   return <><WebAppSchema />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-    <div className="hero"><div className="wrap">
+    <div className="hero home-hero"><div className="wrap">
       <p className="eyebrow">Sharper images. Smaller files.</p>
       <h1>Free image converter, compressor and <em>background remover online</em></h1>
       <p className="lede">Convert, compress, enhance and cut out backgrounds right in your browser. No uploads, no sign-up, no watermark.</p>
@@ -17,7 +17,7 @@ export default function Home() {
     <section className="tool-grid-section"><div className="wrap">
       <h2>What do you want to do?</h2>
       <div className="tool-grid">
-        {[["Convert","PNG, JPG, WebP, AVIF and more","/?mode=convert#converter"],["Compress","Smaller files, exact KB targets","/?mode=compress#converter"],["Enhance","Upscale 2x and 3x, sharper","/?mode=enhance#converter"],["Remove background","Transparent PNG cutouts, AI on-device","/remove-background/"],["HEIC to JPG","iPhone photos, converted privately","/heic-to-jpg/"],["Favicon","PNG to ICO in every size","/convert/png-to-ico/"]].map(([title,text,href]) => (
+        {[["Convert","PNG, JPG, WebP, AVIF and more","/?mode=convert#converter"],["Compress","Smaller files, exact KB targets","/?mode=compress#converter"],["Enhance","Upscale 2x and 3x, sharper","/?mode=enhance#converter"],["Remove background","Transparent PNG cutouts, AI on-device","/remove-background/"],["HEIC to JPG","iPhone photos, converted privately","/heic-to-jpg/"],["Favicon","PNG to ICO in every size","/convert/png-to-ico/"],["Resize image","Exact pixel dimensions, batch","/resize-image/"],["Crop image","Square, portrait and widescreen shapes","/crop-image/"],["Rotate image","90, 180 degrees and flip","/rotate-image/"]].map(([title,text,href]) => (
           <a key={title} className={title === "Remove background" ? "tool-card highlight" : "tool-card"} href={href}>
             <strong>{title}</strong><p>{text}</p><span aria-hidden="true">→</span>
           </a>))}

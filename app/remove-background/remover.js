@@ -10,7 +10,7 @@ export default function Remover() {
   const [original, setOriginal] = useState(null);
   const [bg, setBg] = useState("transparent");
   const [softness, setSoftness] = useState(20);
-  const [cleanup, setCleanup] = useState(-1);
+  const [cleanup, setCleanup] = useState(0);
   const [hq, setHq] = useState(false);
   const [drag, setDrag] = useState(false);
   useEffect(() => { const onPaste = (e) => { const f = [...(e.clipboardData?.files || [])][0]; if (f) run(f); }; window.addEventListener("paste", onPaste); return () => window.removeEventListener("paste", onPaste); }, []);
@@ -28,8 +28,11 @@ export default function Remover() {
     const shift = Math.round(cleanup);
     for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
       const i = y * size + x;
-      const sx = Math.min(size - 1, Math.max(0, x - shift)), sy = Math.min(size - 1, Math.max(0, y - shift));
-      let a = (mask[sy * size + sx] - mn) / (mx - mn || 1);
+      let raw = mask[i];
+      if (shift !== 0) { const r = Math.abs(shift); let best = shift < 0 ? Infinity : -Infinity;
+        for (let dy=-r; dy<=r; dy++) for (let dx=-r; dx<=r; dx++) { const nx=Math.min(size-1,Math.max(0,x+dx)), ny=Math.min(size-1,Math.max(0,y+dy)); const v=mask[ny*size+nx]; best = shift<0 ? Math.min(best,v) : Math.max(best,v); }
+        raw = best; }
+      let a = (raw - mn) / (mx - mn || 1);
       const lo = 0.5 - soft / 2, hi = 0.5 + soft / 2;
       a = a <= 0.08 ? 0 : a >= hi ? 1 : a <= lo ? 0 : (a - lo) / (hi - lo);
       a = a * a * (3 - 2 * a); // smoothstep
@@ -44,8 +47,8 @@ export default function Remover() {
     if (bgValue !== "transparent") {
       const fc = document.createElement("canvas"); fc.width = oc.width; fc.height = oc.height;
       const fctx = fc.getContext("2d"); fctx.fillStyle = bgValue; fctx.fillRect(0, 0, fc.width, fc.height); fctx.drawImage(oc, 0, 0);
-      setResult(fc.toDataURL("image/png"));
-    } else setResult(oc.toDataURL("image/png"));
+      fc.toBlob(b=>{if(b)setResult(URL.createObjectURL(b));},"image/png");
+    } else oc.toBlob(b=>{if(b)setResult(URL.createObjectURL(b));},"image/png");
   }
 
   async function run(file) {
@@ -53,14 +56,14 @@ export default function Remover() {
     if (!["image/png","image/jpeg","image/webp"].includes(file.type)) { setStatus("Please choose a PNG, JPG or WebP image."); return; }
     try {
       setStatus("Loading AI model on your device…");
-      for (const url of ["/models/u2netp.onnx", "/ort/ort-wasm-simd-threaded.mjs", "/ort/ort-wasm-simd-threaded.wasm"]) {
-        const r = await fetch(url, { method: "HEAD" });
-        if (!r.ok || (r.headers.get("content-type") || "").includes("text/html")) throw new Error("Missing file: " + url);
-      }
       const ort = await import("onnxruntime-web/wasm");
       ort.env.wasm.wasmPaths = { mjs: "/ort/ort-wasm-simd-threaded.mjs", wasm: "/ort/ort-wasm-simd-threaded.wasm" }; ort.env.wasm.numThreads = window.crossOriginIsolated ? 4 : 1;
-      if (!sessionPromise) sessionPromise = ort.InferenceSession.create("/models/u2netp.onnx", { executionProviders: ["wasm"] });
-      const session = await sessionPromise;
+      if (!sessionPromise) {
+        const conn = navigator.connection;
+        if (!modelCached && conn && (conn.saveData || /2g|3g/.test(conn.effectiveType || "")) && !window.confirm("Download 20 MB AI model? (Wi-Fi recommended)")) throw new Error("Download cancelled. Connect to Wi-Fi and try again.");
+        sessionPromise = ort.InferenceSession.create("/models/u2netp.onnx", { executionProviders: ["wasm"] }).then((sess) => { try { localStorage.setItem("pixira-model-cached", "1"); setModelCached(true); } catch {} return sess; });
+      }
+      let session; try { session = await sessionPromise; } catch(e) { sessionPromise = null; throw e; }
       setStatus("Finding the subject…");
       const bmp = await createImageBitmap(file);
       setOriginal((prev) => {
@@ -112,9 +115,9 @@ export default function Remover() {
           <option value="transparent">Transparent</option><option value="#ffffff">White</option>
           <option value="#000000">Black</option><option value="#B8241A">Pixira red</option>
         </select></div>
-      <div><label htmlFor="cleanup">Edge cleanup: {cleanup}px</label>
+      <div><label htmlFor="cleanup">Edge shrink / grow: {cleanup}px</label>
         <input id="cleanup" type="range" min="-3" max="3" step="1" value={cleanup}
-          onChange={(e) => { setCleanup(Number(e.target.value)); setTimeout(() => composite(bg, softness), 0); }} /></div>
+          onChange={(e) => { const v=Number(e.target.value); setCleanup(v); }} onMouseUp={()=>composite(bg, softness)} onTouchEnd={()=>composite(bg, softness)} /></div>
       <div><label className="check"><input type="checkbox" checked={hq} onChange={(e) => setHq(e.target.checked)} /> High quality (slower, about 2x)</label></div>
       <div><label htmlFor="softness">Edge softness: {softness}%</label>
         <input id="softness" type="range" min="2" max="60" value={softness}
@@ -133,6 +136,7 @@ export default function Remover() {
           format: "png",
         }}
         download={{ href: result, filename: "pixira-no-background.png", label: "Download PNG" }}
+        onShare={async () => { try { const blob = await (await fetch(result)).blob(); const file = new File([blob], "pixira-no-background.png", { type: "image/png" }); if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], title: "Pixira" }); } catch {} }}
         transparentHint={bg === "transparent"}
         onRemove={() => { setResult(""); setOriginal((prev) => { if (prev?.url) URL.revokeObjectURL(prev.url); return null; }); setStatus("Choose or drop a photo."); }}
       />
