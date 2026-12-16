@@ -18,7 +18,7 @@ export default function ToolPage({ tool }) {
       <p className="eyebrow">Pixira · Free · No upload · No sign-up</p>
       <h1>{tool.h1}</h1><p className="lede">{tool.intro}</p>
     </div></div>
-    <Studio initialMode={tool.mode} presetFormat={tool.preset} targetKb={targetKb} heading={tool.h1} inputFormat={tool.category === "convert" ? tool.slug.split("-to-")[0] : ""} />
+    <Studio initialMode={tool.mode} presetFormat={tool.preset} targetKb={targetKb} heading="Add your images" inputFormat={tool.slug.includes("-to-") ? tool.slug.split("-to-")[0] : tool.slug === "compress-jpg" ? "jpg" : ""} />
     <section><div className="wrap prose">
       <h2>How to use this tool</h2>
       <ol>{(tool.howTo||[]).map(step=><li key={step}>{step}</li>)}</ol>
