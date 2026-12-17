@@ -9,7 +9,10 @@ export const metadata = {
   twitter: { card: "summary_large_image", title: "Pixira — Image Converter, Compressor & Background Remover", description: "Sharper images. Smaller files. Zero uploads.", images: ["/og-image.png"] },
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/favicon.ico", sizes: "48x48" }, { url: "/favicon-48.png", sizes: "48x48", type: "image/png" }, { url: "/favicon-32.png", sizes: "32x32", type: "image/png" }, { url: "/favicon-16.png", sizes: "16x16", type: "image/png" }, { url: "/favicon-96.png", sizes: "96x96", type: "image/png" }, { url: "/icon-192.png", sizes: "192x192", type: "image/png" }], apple: "/apple-touch-icon.png" },
   manifest: "/site.webmanifest",
-  verification: { google: "GA-T3fBTiZsY4RPWQFMrNfvQe-JN2dZb24eaywFVb80" },
+  verification: {
+    google: "GA-T3fBTiZsY4RPWQFMrNfvQe-JN2dZb24eaywFVb80",
+    other: { "p:domain_verify": "c2a8e8ef8d1ddcbcd0e6e2b37b6c5d5d" },
+  },
 };
 export const viewport = { themeColor: "#B8241A" };
 export default function RootLayout({ children }) {
