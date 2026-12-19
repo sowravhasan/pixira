@@ -7,6 +7,7 @@ export default function Remover() {
   const [modelCached, setModelCached] = useState(false);
   useEffect(() => { try { setModelCached(localStorage.getItem("pixira-model-cached") === "1"); } catch {} }, []);
   const [result, setResult] = useState("");
+  const [resultSize, setResultSize] = useState(0);
   const [original, setOriginal] = useState(null);
   const [bg, setBg] = useState("transparent");
   const [softness, setSoftness] = useState(20);
@@ -47,8 +48,8 @@ export default function Remover() {
     if (bgValue !== "transparent") {
       const fc = document.createElement("canvas"); fc.width = oc.width; fc.height = oc.height;
       const fctx = fc.getContext("2d"); fctx.fillStyle = bgValue; fctx.fillRect(0, 0, fc.width, fc.height); fctx.drawImage(oc, 0, 0);
-      fc.toBlob(b=>{if(b)setResult(URL.createObjectURL(b));},"image/png");
-    } else oc.toBlob(b=>{if(b)setResult(URL.createObjectURL(b));},"image/png");
+      fc.toBlob(b=>{if(b){setResultSize(b.size);setResult(URL.createObjectURL(b));}},"image/png");
+    } else oc.toBlob(b=>{if(b){setResultSize(b.size);setResult(URL.createObjectURL(b));}},"image/png");
   }
 
   async function run(file) {
@@ -60,7 +61,7 @@ export default function Remover() {
       ort.env.wasm.wasmPaths = { mjs: "/ort/ort-wasm-simd-threaded.mjs", wasm: "/ort/ort-wasm-simd-threaded.wasm" }; ort.env.wasm.numThreads = window.crossOriginIsolated ? 4 : 1;
       if (!sessionPromise) {
         const conn = navigator.connection;
-        if (!modelCached && conn && (conn.saveData || /2g|3g/.test(conn.effectiveType || "")) && !window.confirm("Download 20 MB AI model? (Wi-Fi recommended)")) throw new Error("Download cancelled. Connect to Wi-Fi and try again.");
+        if (!modelCached && conn && (conn.saveData || /2g|3g/.test(conn.effectiveType || "")) && !window.confirm("Download about 20 MB of AI model and runtime? (Wi-Fi recommended)")) throw new Error("Download cancelled. Connect to Wi-Fi and try again.");
         sessionPromise = ort.InferenceSession.create("/models/u2netp.onnx", { executionProviders: ["wasm"] }).then((sess) => { try { localStorage.setItem("pixira-model-cached", "1"); setModelCached(true); } catch {} return sess; });
       }
       let session; try { session = await sessionPromise; } catch(e) { sessionPromise = null; throw e; }
@@ -105,7 +106,7 @@ export default function Remover() {
     <div className={drag ? "drop drag" : "drop"} onClick={() => fileRef.current?.click()}
       onDragOver={(e) => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)}
       onDrop={(e) => { e.preventDefault(); setDrag(false); run(e.dataTransfer.files?.[0]); }}>
-      <strong>Remove the background from your image</strong><span>PNG, JPG or WebP · or drop an image here, or press Ctrl+V to paste</span><button type="button" className="btn" onClick={(e) => { e.stopPropagation(); fileRef.current?.click(); }}>Choose an image</button>{!modelCached && <span>First use downloads 20 MB, then it works offline.</span>}
+      <strong>Remove the background from your image</strong><span>PNG, JPG or WebP · or drop an image here, or press Ctrl+V to paste</span><button type="button" className="btn" onClick={(e) => { e.stopPropagation(); fileRef.current?.click(); }}>Choose an image</button>{!modelCached && <span>First use downloads about 20 MB (model + runtime), then it is cached.</span>}
     </div>
     <input ref={fileRef} type="file" aria-label="Choose an image to remove background" accept="image/png,image/jpeg,image/webp" hidden
       onChange={(e) => { run(e.target.files[0]); e.target.value = ""; }} />
@@ -130,7 +131,7 @@ export default function Remover() {
         after={result}
         beforeInfo={original}
         afterInfo={{
-          size: Math.round((result.length - result.indexOf(",") - 1) * 0.75),
+          size: resultSize,
           width: original.width,
           height: original.height,
           format: "png",
@@ -138,7 +139,8 @@ export default function Remover() {
         download={{ href: result, filename: "pixira-no-background.png", label: "Download PNG" }}
         onShare={async () => { try { const blob = await (await fetch(result)).blob(); const file = new File([blob], "pixira-no-background.png", { type: "image/png" }); if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], title: "Pixira" }); } catch {} }}
         transparentHint={bg === "transparent"}
-        onRemove={() => { setResult(""); setOriginal((prev) => { if (prev?.url) URL.revokeObjectURL(prev.url); return null; }); setStatus("Choose or drop a photo."); }}
+        showLargerWarning={false}
+        onRemove={() => { setResult(""); setResultSize(0); setOriginal((prev) => { if (prev?.url) URL.revokeObjectURL(prev.url); return null; }); setStatus("Choose or drop a photo."); }}
       />
     </div>}
   </div></section>;

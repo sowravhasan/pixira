@@ -7,7 +7,7 @@ export const metadata = {
   twitter: { card: "summary_large_image", title: "Rotate Image Online — Free & Private | Pixira", description: "Rotate and flip images free in your browser: 90, 180 degrees, mirror horizontal or vertical. No uploads, no sign-up.", images: ["/og/rotate-image.png"] },
 };
 export default function Page() {
-  const faqs = [["How do I rotate an image 90 degrees?", "Add your image, press Rotate left or Rotate right, then press Rotate image and download the result."], ["Can I flip an image as well?", "Yes. Flip horizontal mirrors the image left-to-right and flip vertical mirrors it top-to-bottom; both can combine with rotation."], ["Which formats can I rotate?", "PNG, JPG, WebP, GIF, BMP, AVIF and HEIC input, with PNG, JPG or WebP output."], ["Are my images uploaded?", "No. Pixira rotates locally in your browser; files never leave your device."]];
+  const faqs = [["How do I rotate an image 90 degrees?", "Add your image, press Rotate left or Rotate right, then press Rotate image and download the result."], ["Can I flip an image as well?", "Yes. Flip horizontal mirrors the image left-to-right and flip vertical mirrors it top-to-bottom; both can combine with rotation."], ["Which formats can I rotate?", "PNG, JPG, WebP, GIF, BMP, AVIF and HEIC input, JPG, PNG and WebP keep their format."], ["Are my images uploaded?", "No. Pixira rotates locally in your browser; files never leave your device."]];
   const faqLd = { "@context":"https://schema.org","@type":"FAQPage",mainEntity:faqs.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}})) };
   return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
     <div className="hero"><div className="wrap">
@@ -19,7 +19,9 @@ export default function Page() {
     <TransformTool mode="rotate" />
     <section><div className="wrap prose">
       <h2>How to rotate an image</h2>
-      <p>Add a sideways or upside-down photo, press Rotate left, Rotate right or Rotate 180 until it is upright, and add a horizontal or vertical flip if you need a mirror image. Press Rotate image, check the preview, then download as PNG, JPG or WebP. Everything runs locally, so personal photos stay on your device.</p>
+      <p>Add a sideways or upside-down photo, press Rotate left, Rotate right or Rotate 180 until it is upright, and add a horizontal or vertical flip if you need a mirror image. Press Rotate image, check the preview, then download in the same format as your image. Everything runs locally, so personal photos stay on your device.</p>
+      <h2>Why photos arrive sideways</h2>
+      <p>Phones record orientation in EXIF metadata instead of rotating the pixels. Some apps honour that flag and some ignore it, so the same photo looks upright in one place and sideways in another. Rotating here bakes the correct orientation into the pixels themselves, so the image displays upright everywhere. If you also want the location and camera data gone before sharing, run the result through <a href="/remove-exif/">Remove EXIF metadata</a>.</p>
       <h2>Frequently asked questions</h2>
       {faqs.map(([q,a]) => <details key={q} className="faq"><summary>{q}</summary><p>{a}</p></details>)}
       <h2>Related tools</h2>

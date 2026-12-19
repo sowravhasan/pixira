@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { baseName, loadImage } from "../lib/convert";
+import { takeHandoffFile } from "../lib/handoff";
+import { baseName, loadImage, resolveOutputFormat } from "../lib/convert";
 
 const ACCEPT = "image/png,image/jpeg,image/webp,image/gif,image/bmp,image/avif,image/heic,image/heif,.png,.jpg,.jpeg,.webp,.gif,.bmp,.avif,.heic,.heif";
 const ASPECTS = [["1:1", 1], ["4:3", 4 / 3], ["3:2", 3 / 2], ["16:9", 16 / 9], ["9:16", 9 / 16], ["3:4", 3 / 4]];
@@ -14,7 +15,7 @@ export default function TransformTool({ mode }) {
   const [rotation, setRotation] = useState(0);
   const [flipH, setFlipH] = useState(false);
   const [flipV, setFlipV] = useState(false);
-  const [format, setFormat] = useState("png");
+  const [format, setFormat] = useState("png"); // set from the input file; no conversion on this page
   const [result, setResult] = useState(null); // {url,width,height}
   const inputRef = useRef(null);
 
@@ -26,6 +27,7 @@ export default function TransformTool({ mode }) {
     setError(""); setResult(null); setRotation(0); setFlipH(false); setFlipV(false);
     try {
       const loaded = await loadImage(file);
+      setFormat(resolveOutputFormat(file, "same"));
       setSrc({ ...loaded, name: file.name });
     } catch (e) { setSrc(null); setError(e.message || "This file could not be read as an image."); }
   }
@@ -67,6 +69,7 @@ export default function TransformTool({ mode }) {
   const rect = src && mode === "crop" ? cropRect() : null;
   const verb = mode === "crop" ? "Crop" : "Rotate";
 
+  useEffect(() => { takeHandoffFile().then(file => { if (file) onFile(file); }); }, []);
   return (
     <section><div className="wrap">
       <div className="panel">
@@ -101,10 +104,7 @@ export default function TransformTool({ mode }) {
             </div>
             <p>Rotation: {rotation}°{flipH ? ", flipped horizontally" : ""}{flipV ? ", flipped vertically" : ""}.</p>
           </>}
-          <label>Output format{" "}
-            <select value={format} onChange={(e) => { setFormat(e.target.value); setResult(null); }}>
-              <option value="png">PNG</option><option value="jpg">JPG</option><option value="webp">WebP</option>
-            </select></label>{" "}
+          <p className="muted">Output: {format.toUpperCase()} — same format as your image, no conversion. (HEIC, BMP, GIF and AVIF inputs save as PNG because browsers cannot write those formats back.)</p>
           <button type="button" className="btn" onClick={apply}>{verb} image</button>
           {result && <>
             <p>Result — {result.width} × {result.height}px</p>

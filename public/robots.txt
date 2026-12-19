@@ -1,8 +1,39 @@
 # Pixira Robots.txt
 # https://pixira.pages.dev/
+# All Pixira tools run locally in the browser. Crawlers and AI assistants
+# are welcome to index and cite these pages; see /llms.txt for a summary.
 
 User-agent: *
 Allow: /
 
-# Sitemap location
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://pixira.pages.dev/sitemap.xml

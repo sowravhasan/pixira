@@ -7,23 +7,21 @@ export default function Home() {
   const faqLd = { "@context":"https://schema.org","@type":"FAQPage",mainEntity:faqs.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}})) };
   return <><WebAppSchema />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-    <div className="hero home-hero"><div className="wrap">
-      <p className="eyebrow">Sharper images. Smaller files.</p>
-      <h1>Free image converter, compressor and <em>background remover online</em></h1>
-      <p className="lede">Convert, compress, enhance and cut out backgrounds right in your browser. No uploads, no sign-up, no watermark.</p>
-      <div className="hero-actions"><a className="btn" href="#converter">Start with your images</a><a className="btn secondary" href="/remove-background/">Remove background</a><a className="btn secondary" href="/heic-to-jpg/">Convert HEIC to JPG</a></div>
-      <ol className="steps"><li><strong>1</strong> Add images</li><li><strong>2</strong> Choose Convert, Compress or Enhance</li><li><strong>3</strong> Download one file or a ZIP</li></ol>
+    <div className="hero home-hero compact"><div className="wrap">
+      <h1>Free Online Image Converter, Compressor &amp; <em>Background Remover</em></h1>
+      <p className="lede">Convert, compress, resize and enhance images or remove backgrounds directly in your browser. Explore free PDF and document tools with no sign-up required.</p>
+      <div className="hero-actions mode-pills"><a className="btn" href="/?mode=convert#converter">Convert</a><a className="btn secondary" href="/?mode=compress#converter">Compress</a><a className="btn secondary" href="/?mode=enhance#converter">Enhance</a></div>
     </div></div>
-    <section className="tool-grid-section"><div className="wrap">
-      <h2>What do you want to do?</h2>
-      <div className="tool-grid">
-        {[["Convert","PNG, JPG, WebP, AVIF and more","/?mode=convert#converter"],["Compress","Smaller files, exact KB targets","/?mode=compress#converter"],["Enhance","Upscale 2x and 3x, sharper","/?mode=enhance#converter"],["Remove background","Transparent PNG cutouts, AI on-device","/remove-background/"],["HEIC to JPG","iPhone photos, converted privately","/heic-to-jpg/"],["Favicon","PNG to ICO in every size","/convert/png-to-ico/"],["Resize image","Exact pixel dimensions, batch","/resize-image/"],["Crop image","Square, portrait and widescreen shapes","/crop-image/"],["Rotate image","90, 180 degrees and flip","/rotate-image/"]].map(([title,text,href]) => (
-          <a key={title} className={title === "Remove background" ? "tool-card highlight" : "tool-card"} href={href}>
-            <strong>{title}</strong><p>{text}</p><span aria-hidden="true">→</span>
-          </a>))}
-      </div>
-    </div></section>
     <Studio />
+    <section className="tool-grid-section"><div className="wrap">
+      <h2>Popular tools</h2>
+      <div className="tool-grid">
+        {[["Resize","Exact pixel dimensions","/resize-image/"],["Remove background","Transparent PNG cutouts","/remove-background/"],["Image to PDF","Photos into one PDF","/image-to-pdf/"],["Crop","Square, portrait, widescreen","/crop-image/"],["Passport photo","Correct size, white background","/passport-photo-maker/"],["PDF to Word","Editable DOCX from PDF","/pdf-to-docx/"]].map(([title,text,href]) => (
+          <a key={title} className="tool-card" href={href}><strong>{title}</strong><p>{text}</p><span aria-hidden="true">→</span></a>))}
+      </div>
+      <p className="explore-all"><a className="btn secondary" href="/tools/">Explore all tools</a></p>
+      <p className="trust-row"><span>🔒 Private — no uploads</span><span>⚡ Fast — runs on your device</span><span>✓ Free forever — no watermark</span></p>
+    </div></section>
     <section><div className="wrap">
       <h2>Why Pixira</h2>
       <div className="formats">

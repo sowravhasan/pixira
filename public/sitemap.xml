@@ -1,229 +1,381 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
   <url>
     <loc>https://pixira.pages.dev/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
   </url>
-
-  <url>
-    <loc>https://pixira.pages.dev/convert/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
-  </url>
-
-  <url>
-    <loc>https://pixira.pages.dev/compress/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
-  </url>
-
-  <url>
-    <loc>https://pixira.pages.dev/enhance/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
-  </url>
-
-  <url>
-    <loc>https://pixira.pages.dev/remove-background/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
-  </url>
-
-  <url>
-    <loc>https://pixira.pages.dev/guides/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
-  </url>
-
-  <url>
-    <loc>https://pixira.pages.dev/guides/jpg-vs-png-vs-webp-vs-avif/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
-  </url>
-
-  <url>
-    <loc>https://pixira.pages.dev/guides/compress-image-to-exact-kb/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
-  </url>
-
-  <url>
-    <loc>https://pixira.pages.dev/guides/how-to-make-a-favicon/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
-  </url>
-
-  <url>
-    <loc>https://pixira.pages.dev/guides/image-size-core-web-vitals/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
-  </url>
-
-  <url>
-    <loc>https://pixira.pages.dev/guides/is-online-image-conversion-safe/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
-  </url>
-
-  <url>
-    <loc>https://pixira.pages.dev/guides/can-i-convert-jpg-to-heic/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
-  </url>
-
   <url>
     <loc>https://pixira.pages.dev/convert/png-to-webp/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
     <loc>https://pixira.pages.dev/convert/jpg-to-png/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
     <loc>https://pixira.pages.dev/convert/webp-to-jpg/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
     <loc>https://pixira.pages.dev/convert/webp-to-png/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
     <loc>https://pixira.pages.dev/convert/png-to-jpg/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
     <loc>https://pixira.pages.dev/convert/jpg-to-webp/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
     <loc>https://pixira.pages.dev/convert/png-to-ico/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
     <loc>https://pixira.pages.dev/convert/svg-to-png/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
     <loc>https://pixira.pages.dev/convert/avif-to-jpg/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
     <loc>https://pixira.pages.dev/convert/gif-to-png/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
     <loc>https://pixira.pages.dev/heic-to-jpg/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
     <loc>https://pixira.pages.dev/heic-to-png/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
     <loc>https://pixira.pages.dev/compress/compress-jpg/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
+  <url>
+    <loc>https://pixira.pages.dev/compress/compress-png/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/compress/compress-webp/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://pixira.pages.dev/compress/image-to-100kb/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
+  <url>
+    <loc>https://pixira.pages.dev/compress/image-to-50kb/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/compress/image-to-200kb/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://pixira.pages.dev/enhance/upscale-image/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
+  <url>
+    <loc>https://pixira.pages.dev/enhance/sharpen-image/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/enhance/image-enhancer/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://pixira.pages.dev/convert/jpg-to-avif/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
     <loc>https://pixira.pages.dev/convert/png-to-avif/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
     <loc>https://pixira.pages.dev/convert/heic-to-webp/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
     <loc>https://pixira.pages.dev/convert/gif-to-jpg/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
     <loc>https://pixira.pages.dev/convert/bmp-to-jpg/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
     <loc>https://pixira.pages.dev/convert/bmp-to-png/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
     <loc>https://pixira.pages.dev/convert/svg-to-jpg/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
     <loc>https://pixira.pages.dev/convert/ico-to-png/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
     <loc>https://pixira.pages.dev/convert/jpg-to-ico/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
-  <url>
-    <loc>https://pixira.pages.dev/convert/png-to-gif/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
-  </url>
-
   <url>
     <loc>https://pixira.pages.dev/convert/avif-to-png/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
-  <url>
-    <loc>https://pixira.pages.dev/about/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
-  </url>
-
-  <url>
-    <loc>https://pixira.pages.dev/privacy/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
-  </url>
-
-  <url>
-    <loc>https://pixira.pages.dev/terms/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
-  </url>
-
-  <url>
-    <loc>https://pixira.pages.dev/contact/</loc>
-    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
-  </url>
-
   <url>
     <loc>https://pixira.pages.dev/resize-image/</loc>
-    <lastmod>2026-12-16T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
-
   <url>
     <loc>https://pixira.pages.dev/crop-image/</loc>
-    <lastmod>2026-12-16T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
     <loc>https://pixira.pages.dev/rotate-image/</loc>
-    <lastmod>2026-12-16T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
+  <url>
+    <loc>https://pixira.pages.dev/tools/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/docx-to-image/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/image-to-pdf/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/pdf-to-image/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/pdf-to-docx/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/docx-to-pdf/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/pdf-to-text/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/text-to-pdf/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/text-to-docx/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/docx-to-text/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/passport-photo-maker/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/add-background/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/remove-exif/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/remove-background/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/convert/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/compress/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/enhance/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/guides/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/guides/jpg-vs-png-vs-webp-vs-avif/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/guides/compress-image-to-exact-kb/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/guides/how-to-make-a-favicon/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/guides/image-size-core-web-vitals/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/guides/is-online-image-conversion-safe/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/guides/can-i-convert-jpg-to-heic/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/about/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/privacy/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/terms/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://pixira.pages.dev/contact/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
 </urlset>

@@ -48,6 +48,7 @@ export default function CompareSlider({
   keepOriginal = null,
   onRemove = null,
   transparentHint = false,
+  showLargerWarning = true,
 }) {
   const [pos, setPos] = useState(50);
   const [follow, setFollow] = useState(true);
@@ -408,7 +409,7 @@ export default function CompareSlider({
           </p>
         )}
         {formatChange && <p className="muted">{formatChange}</p>}
-        {larger && (
+        {larger && showLargerWarning && (
           <p className="notice">
             This result is larger than the original. Keep the original, or try a
             smaller quality setting.

@@ -1,20 +1,22 @@
 import Header from "./header";
-import { PHASE1_SLUGS, TOOLS } from "../lib/tools";
+const COLUMNS = [
+  ["Convert", [["/convert/png-to-jpg/","PNG to JPG"],["/convert/jpg-to-png/","JPG to PNG"],["/heic-to-jpg/","HEIC to JPG"],["/convert/jpg-to-webp/","JPG to WebP"],["/convert/webp-to-jpg/","WebP to JPG"],["/convert/png-to-webp/","PNG to WebP"],["/convert/","All formats →"]]],
+  ["Compress & Edit", [["/compress/","Compress image"],["/resize-image/","Resize image"],["/crop-image/","Crop image"],["/rotate-image/","Rotate image"],["/enhance/","Enhance image"],["/remove-background/","Remove background"],["/tools/","All image tools →"]]],
+  ["PDF & Documents", [["/image-to-pdf/","Image to PDF"],["/pdf-to-image/","PDF to image"],["/pdf-to-docx/","PDF to DOCX"],["/docx-to-pdf/","DOCX to PDF"],["/pdf-to-text/","PDF to text"],["/docx-to-text/","DOCX to text"],["/tools/","All document tools →"]]],
+  ["Resources", [["/guides/","Guides"],["/tools/","All tools"],["/passport-photo-maker/","Passport photo"],["/remove-exif/","Remove EXIF"],["/add-background/","Add background"],["/contact/","Report an issue"],["/sitemap.xml","Sitemap"]]],
+  ["Pixira", [["/about/","About"],["/contact/","Contact"],["/privacy/","Privacy policy"],["/terms/","Terms of use"],["/guides/","Help guides"],["/tools/","Tool directory"],["/","Home"]]],
+];
 export default function Chrome({ children }) {
   return <><Header /><main>{children}</main><footer><div className="wrap">
       <p className="footer-title"><img src="/pixira-logo.svg" alt="Pixira" width="230" height="64" className="footer-logo" /></p>
-      <p>Sharper images. Smaller files. Convert, compress and enhance in your browser — zero uploads.</p>
-      <nav aria-label="Convert" className="footer-convert"><strong className="footer-heading">Convert</strong>
-        <div className="footer-convert-grid">{TOOLS.filter(t=>t.category==="convert" && PHASE1_SLUGS.includes(t.slug)).map(t=><a key={t.slug} href={t.path}>{t.h1.replace("Convert ","").replace(" online","")}</a>)}</div>
-      </nav>
-      <div className="footer-grid">
-        <nav aria-label="Compress"><strong className="footer-heading">Compress</strong><a href="/compress/compress-jpg/">JPG images</a><a href="/compress/image-to-100kb/">Image to 100KB</a></nav>
-        <nav aria-label="Enhance and edit"><strong className="footer-heading">Enhance &amp; edit</strong><a href="/enhance/upscale-image/">Upscale images</a><a href="/remove-background/">Remove background</a></nav>
-        <nav aria-label="Guides"><strong className="footer-heading">Guides</strong><a href="/guides/jpg-vs-png-vs-webp-vs-avif/">JPG vs PNG vs WebP vs AVIF</a><a href="/guides/compress-image-to-exact-kb/">Exact KB compression</a><a href="/guides/how-to-make-a-favicon/">Make a favicon</a><a href="/guides/can-i-convert-jpg-to-heic/">JPG to HEIC?</a><a href="/guides/">All guides</a></nav>
-        <nav aria-label="Company"><strong className="footer-heading">Pixira</strong><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></nav>
+      <p>Sharper images. Smaller files. Private browser tools — zero uploads.</p>
+      <div className="footer-grid footer-balanced">
+        {COLUMNS.map(([title, links]) => (
+          <nav key={title} aria-label={title}><strong className="footer-heading">{title}</strong>
+            {links.map(([href, label]) => <a key={href + label} href={href}>{label}</a>)}
+          </nav>))}
       </div>
-      <p><a href="/contact/">Report a problem or suggest a tool</a></p>
-      <p className="credit">Built by <a href="https://sowravhasan.pages.dev" target="_blank" rel="noreferrer">Sowrav Hasan</a> · Web Developer & AI Solutions Specialist</p>
+      <p className="credit">© Pixira · Built by <a href="https://sowravhasan.pages.dev" target="_blank" rel="noreferrer">Sowrav Hasan</a> · Web Developer &amp; AI Solutions Specialist · <a href="#top">Back to top</a></p>
     </div></footer>
   </>;
 }

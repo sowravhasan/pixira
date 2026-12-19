@@ -1,10 +1,24 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-const navLinks = [["/?mode=convert#converter","Convert"],["/?mode=compress#converter","Compress"],["/?mode=enhance#converter","Enhance"],["/remove-background/","Remove background"],["/guides/","Guides"],["/about/","About"]];
+const MENUS = [
+  ["Image Tools", [["/convert/","Convert"],["/compress/","Compress"],["/resize-image/","Resize"],["/crop-image/","Crop"],["/rotate-image/","Rotate"],["/passport-photo-maker/","Passport photo"],["/remove-exif/","Remove EXIF"],["/remove-background/","Remove background"],["/add-background/","Add background"],["/enhance/","Enhance"]]],
+  ["PDF Tools", [["/image-to-pdf/","Image to PDF"],["/pdf-to-image/","PDF to image"],["/pdf-to-docx/","PDF to Word"],["/docx-to-pdf/","Word to PDF"],["/pdf-to-text/","PDF to text"],["/text-to-pdf/","Text to PDF"],["/text-to-docx/","Text to Word"],["/docx-to-text/","Word to text"],["/docx-to-image/","Word to image"]]],
+];
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState(null);
   const menuButtonRef = useRef(null);
-  useEffect(() => { try { localStorage.removeItem("pixira-theme"); } catch {} }, []);
+  useEffect(() => {
+    try {
+      localStorage.removeItem("pixira-theme");
+      // Remember recently used tools locally.
+      const path = window.location.pathname;
+      if (path !== "/" && !path.startsWith("/guides") && !["/about/","/privacy/","/terms/","/contact/","/tools/"].includes(path)) {
+        const recent = JSON.parse(localStorage.getItem("pixira-recent") || "[]").filter(p => p !== path);
+        localStorage.setItem("pixira-recent", JSON.stringify([path, ...recent].slice(0, 6)));
+      }
+    } catch {}
+  }, []);
   useEffect(() => {
     if (!menuOpen) return;
     const previousOverflow = document.body.style.overflow;
@@ -13,18 +27,36 @@ export default function Header() {
     const onResize = () => { if (window.innerWidth > 900) setMenuOpen(false); };
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
-    window.addEventListener("hashchange", () => setMenuOpen(false));
     return () => { document.body.style.overflow = previousOverflow; window.removeEventListener("keydown", onKey); window.removeEventListener("resize", onResize); };
   }, [menuOpen]);
   return <header><div className="wrap nav">
       <a className="brand" href="/" aria-label="Pixira home"><img src="/pixira-logo.svg" alt="Pixira" width="172" height="48" /></a>
-      <nav className="navlinks" aria-label="Main">{navLinks.map(([href,label]) => <a key={href} href={href}>{label}</a>)}</nav>
-      <button ref={menuButtonRef} className="menu-button" type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(!menuOpen)}>
-        <span className={menuOpen ? "menu-icon open" : "menu-icon"} aria-hidden="true"><span></span><span></span><span></span></span>
-      </button>
+      <nav className="navlinks" aria-label="Main">
+        {MENUS.map(([label, links]) => (
+          <span className="nav-menu" key={label} onMouseLeave={() => setOpenMenu(null)}>
+            <button type="button" className="nav-menu-btn" aria-expanded={openMenu === label}
+              onClick={() => setOpenMenu(openMenu === label ? null : label)}
+              onMouseEnter={() => setOpenMenu(label)}>{label} ▾</button>
+            {openMenu === label && <span className="nav-dropdown">
+              {links.map(([href, text]) => <a key={href} href={href}>{text}</a>)}
+            </span>}
+          </span>))}
+        <a href="/tools/">All Tools</a>
+        <a href="/guides/">Guides</a>
+        <a href="/about/">About</a>
+      </nav>
+      <span className="nav-actions">
+        <button ref={menuButtonRef} className="menu-button" type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(!menuOpen)}>
+          <span className={menuOpen ? "menu-icon open" : "menu-icon"} aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </span>
     </div>
       {menuOpen && <nav id="mobile-menu" className="mobile-menu" aria-label="Mobile">
-        {navLinks.map(([href,label]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
+        {MENUS.map(([label, links]) => <span key={label} className="mobile-group"><strong>{label}</strong>
+          {links.map(([href, text]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{text}</a>)}
+        </span>)}
+        <a href="/tools/" onClick={() => setMenuOpen(false)}>All Tools</a>
+        <a href="/guides/" onClick={() => setMenuOpen(false)}>Guides</a>
       </nav>}
     </header>;
 }
