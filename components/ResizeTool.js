@@ -119,7 +119,10 @@ export default function ResizeTool() {
           <input id="resizeQuality" type="range" min="40" max="100" value={quality} onChange={e => setQuality(Number(e.target.value))} /></div>
         <label className="check"><input type="checkbox" checked={keepAspect} onChange={e => setKeepAspect(e.target.checked)} /> Keep aspect ratio (never stretch)</label>
         <div><label>Common sizes</label><div className="preset-row">
-          {PRESETS.map(([label, w, h]) => <button key={label} type="button" className="btn secondary" onClick={() => { setWidth(String(w)); setHeight(h ? String(h) : ""); setPercent(""); }}>{label}</button>)}
+          <select aria-label="Common sizes" defaultValue="" onChange={e => { const pr = PRESETS[Number(e.target.value)]; if (pr) { setWidth(String(pr[1])); setHeight(pr[2] ? String(pr[2]) : ""); setPercent(""); } }}>
+            <option value="" disabled>Common sizes…</option>
+            {PRESETS.map(([label], i) => <option key={label} value={i}>{label}</option>)}
+          </select>
           {[25, 50, 75].map(p => <button key={p} type="button" className="btn secondary" onClick={() => setPercent(String(p))}>{p}%</button>)}
         </div></div>
       </div>
