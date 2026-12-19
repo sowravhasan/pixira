@@ -368,3 +368,17 @@ input,select{min-height:48px}
 .nav-dropdown{top:calc(100% + 8px);padding:var(--space-2)}
 .nav-dropdown a{min-height:44px;display:flex;align-items:center}
 @media(max-width:640px){.hero:not(.home-hero){padding:var(--space-7) 0 var(--space-5)}}
+
+/* Dropdown hover bridge + nav edge + collapsible mobile menu */
+.nav-dropdown{top:100%}
+.nav-dropdown::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.navlinks{gap:28px}
+.navlinks>a:last-child{padding-right:0;margin-right:0}
+.mobile-menu{padding:8px 20px 20px}
+.mobile-group{display:flex;flex-direction:column}
+.mobile-group-btn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;padding:0;background:none;border:0;border-bottom:1px solid var(--line);font:inherit;font-size:19px;font-weight:700;color:var(--ink);cursor:pointer;text-align:left}
+.mobile-menu>a{min-height:52px;padding:0 0;font-size:19px;font-weight:700}
+.mobile-menu a.mobile-sub{min-height:48px;padding:0 0 0 20px;font-size:17px;font-weight:400}
+
+header{background:var(--paper);backdrop-filter:none}
+input[type="color"]{min-height:44px;padding:4px;cursor:pointer;background:#fff;border:1px solid var(--line)}

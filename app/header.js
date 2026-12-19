@@ -6,6 +6,7 @@ const MENUS = [
 ];
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileGroup, setMobileGroup] = useState(null);
   const [openMenu, setOpenMenu] = useState(null);
   const menuButtonRef = useRef(null);
   useEffect(() => {
@@ -52,11 +53,13 @@ export default function Header() {
       </span>
     </div>
       {menuOpen && <nav id="mobile-menu" className="mobile-menu" aria-label="Mobile">
-        {MENUS.map(([label, links]) => <span key={label} className="mobile-group"><strong>{label}</strong>
-          {links.map(([href, text]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{text}</a>)}
+        {MENUS.map(([label, links]) => <span key={label} className="mobile-group">
+          <button type="button" className="mobile-group-btn" aria-expanded={mobileGroup === label} onClick={() => setMobileGroup(mobileGroup === label ? null : label)}>{label}<span aria-hidden="true">{mobileGroup === label ? "\u2303" : "\u2304"}</span></button>
+          {mobileGroup === label && links.map(([href, text]) => <a key={href} className="mobile-sub" href={href} onClick={() => setMenuOpen(false)}>{text}</a>)}
         </span>)}
         <a href="/tools/" onClick={() => setMenuOpen(false)}>All Tools</a>
         <a href="/guides/" onClick={() => setMenuOpen(false)}>Guides</a>
+        <a href="/about/" onClick={() => setMenuOpen(false)}>About</a>
       </nav>}
     </header>;
 }

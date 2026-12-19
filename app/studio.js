@@ -307,7 +307,7 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
                   {CONTINUE_TARGETS.map(([path, label]) => <option key={path} value={path}>{label}</option>)}
                 </select></span>
             </div>}
-            {converted.length > 0 && <p className="notice ok">Batch total: {formatBytes(totalOriginal)} → {formatBytes(totalConverted)} · saved {formatBytes(totalSaved)}</p>}
+            {converted.length > 0 && <p className="notice ok">Batch total: {formatBytes(totalOriginal)} → {formatBytes(totalConverted)} · {totalSaved >= 0 ? `saved ${formatBytes(totalSaved)}` : `${formatBytes(-totalSaved)} larger`}</p>}
           <div className="actions">
             <button className="btn" disabled={!items.length || busy} onClick={convertAll}>{busy ? "Processing…" : mode === "compress" ? `Compress ${items.length || ""} image${items.length === 1 ? "" : "s"}` : mode === "enhance" ? `Enhance ${items.length || ""} image${items.length === 1 ? "" : "s"}` : `Convert ${items.length || ""} to ${options.format.toUpperCase()}`}</button>
             <button className="btn secondary" disabled={!converted.length || busy} onClick={downloadZip}>Download all as ZIP</button>
