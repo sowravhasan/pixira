@@ -110,9 +110,9 @@ export default function ResizeTool() {
         onChange={e => { addFiles(e.target.files); e.target.value = ""; }} />
       <div className="controls">
         <div><label htmlFor="resizeWidth">New width px</label>
-          <input id="resizeWidth" type="number" min="1" placeholder="Original" value={width} onChange={e => { setWidth(e.target.value); setPercent(""); if (lock && files[0]?.width && e.target.value) setHeight(String(Math.round(files[0].height * Number(e.target.value) / files[0].width))); }} /></div>
+          <input id="resizeWidth" type="number" min="1" placeholder="Original" value={width} onChange={e => { setWidth(e.target.value); setPercent(""); if (keepAspect && items[0]?.width && e.target.value) setHeight(String(Math.round(items[0].height * Number(e.target.value) / items[0].width))); }} /></div>
         <div><label htmlFor="resizeHeight">New height px</label>
-          <input id="resizeHeight" type="number" min="1" placeholder="Original" value={height} onChange={e => { setHeight(e.target.value); setPercent(""); }} /></div>
+          <input id="resizeHeight" type="number" min="1" placeholder="Original" value={height} onChange={e => { setHeight(e.target.value); setPercent(""); if (keepAspect && items[0]?.height && e.target.value) setWidth(String(Math.round(items[0].width * Number(e.target.value) / items[0].height))); }} /></div>
         <div><label htmlFor="resizePercent">Or scale by percent</label>
           <input id="resizePercent" type="number" min="1" max="1000" placeholder="e.g. 50" value={percent} onChange={e => setPercent(e.target.value)} /></div>
         <div><label htmlFor="resizeQuality">JPG/WebP quality: {quality}%</label>

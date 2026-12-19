@@ -80,8 +80,43 @@ export default function TransformTool({ mode }) {
         {error && <p role="alert">{error}</p>}
         {src && <>
           <p>{src.name} — {src.width} × {src.height}px</p>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src.url} alt="Your image before processing" style={{ maxWidth: "100%", height: "auto", display: "block", margin: "16px 0" }} />
+          {mode === "crop" ? (
+            <div style={{ position: "relative", overflow: "hidden", lineHeight: 0, margin: "16px 0" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={src.url} alt="Your image before processing" style={{ width: "100%", height: "auto", display: "block" }} />
+              <div aria-hidden="true" style={{
+                position: "absolute",
+                left: `${rect.x / src.width * 100}%`,
+                top: `${rect.y / src.height * 100}%`,
+                width: `${rect.cw / src.width * 100}%`,
+                height: `${rect.ch / src.height * 100}%`,
+                border: "3px dashed #BE2218",
+                boxShadow: "0 0 0 9999px rgba(32,27,24,.45)",
+                pointerEvents: "none",
+              }} />
+            </div>
+          ) : (
+            <div style={{
+              position: "relative",
+              overflow: "hidden",
+              margin: "16px auto",
+              width: `min(100%, ${Math.round(560 * (rotation % 180 !== 0 ? src.height / src.width : src.width / src.height))}px)`,
+              aspectRatio: rotation % 180 !== 0 ? `${src.height} / ${src.width}` : `${src.width} / ${src.height}`,
+            }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={src.url} alt="Your image before processing" style={{
+                position: "absolute",
+                top: "50%",
+                left: "50%",
+                width: rotation % 180 !== 0 ? `${src.width / src.height * 100}%` : "100%",
+                height: "auto",
+                display: "block",
+                transform: `translate(-50%, -50%) rotate(${rotation}deg) scale(${flipH ? -1 : 1}, ${flipV ? -1 : 1})`,
+                transition: "transform .2s ease",
+              }} />
+            </div>
+          )}
+          {mode === "crop" && <p className="muted">The dashed red frame is the area that will be kept; everything outside it is cropped away.</p>}
           {mode === "crop" ? <>
             <fieldset><legend>Crop shape</legend>
               {ASPECTS.map(([label, value]) => (
