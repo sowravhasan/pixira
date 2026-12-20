@@ -5,7 +5,7 @@ import { baseName, formatBytes, loadImage, resolveOutputFormat } from "../lib/co
 
 const ACCEPT = "image/png,image/jpeg,image/webp,image/gif,image/bmp,image/svg+xml,image/avif,image/heic,image/heif,.png,.jpg,.jpeg,.webp,.gif,.bmp,.svg,.avif,.heic,.heif";
 const MAX_FILES = 50;
-const PRESETS = [["Profile 512×512", 512, 512], ["HD 1280×720", 1280, 720], ["Full HD 1920×1080", 1920, 1080], ["Instagram 1080×1080", 1080, 1080], ["Thumbnail 1280×720", 1280, 720], ["Web width 1200", 1200, ""]];
+const PRESETS = [["Profile 512×512", 512, 512], ["HD / YouTube thumbnail 1280×720", 1280, 720], ["Full HD 1920×1080", 1920, 1080], ["Instagram 1080×1080", 1080, 1080], ["X post 1600×900", 1600, 900], ["Facebook cover 1640×924", 1640, 924], ["Web width 1200", 1200, ""]];
 
 // Resize only: output keeps the input format (JPG stays JPG, PNG stays PNG,
 // WebP stays WebP). Formats a browser cannot write back (HEIC, BMP, GIF,
@@ -91,6 +91,16 @@ export default function ResizeTool() {
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
 
+  // Percent scaling also updates the width/height fields so they never show stale values.
+  function applyPercent(value) {
+    setPercent(value);
+    const p = Number(value);
+    if (items[0]?.width && p > 0) {
+      setWidth(String(Math.max(1, Math.round(items[0].width * p / 100))));
+      setHeight(String(Math.max(1, Math.round(items[0].height * p / 100))));
+    }
+  }
+
   const done = items.filter(i => i.result);
   useEffect(() => { takeHandoffFile().then(file => { if (file) addFiles([file]); }); }, []);
   return (
@@ -114,16 +124,16 @@ export default function ResizeTool() {
         <div><label htmlFor="resizeHeight">New height px</label>
           <input id="resizeHeight" type="number" min="1" placeholder="Original" value={height} onChange={e => { setHeight(e.target.value); setPercent(""); if (keepAspect && items[0]?.height && e.target.value) setWidth(String(Math.round(items[0].width * Number(e.target.value) / items[0].height))); }} /></div>
         <div><label htmlFor="resizePercent">Or scale by percent</label>
-          <input id="resizePercent" type="number" min="1" max="1000" placeholder="e.g. 50" value={percent} onChange={e => setPercent(e.target.value)} /></div>
+          <input id="resizePercent" type="number" min="1" max="1000" placeholder="e.g. 50" value={percent} onChange={e => applyPercent(e.target.value)} /></div>
         <div><label htmlFor="resizeQuality">JPG/WebP quality: {quality}%</label>
           <input id="resizeQuality" type="range" min="40" max="100" value={quality} onChange={e => setQuality(Number(e.target.value))} /></div>
         <label className="check"><input type="checkbox" checked={keepAspect} onChange={e => setKeepAspect(e.target.checked)} /> Keep aspect ratio (never stretch)</label>
         <div><label>Common sizes</label><div className="preset-row">
-          <select aria-label="Common sizes" defaultValue="" onChange={e => { const pr = PRESETS[Number(e.target.value)]; if (pr) { setWidth(String(pr[1])); setHeight(pr[2] ? String(pr[2]) : ""); setPercent(""); } }}>
+          <select aria-label="Common sizes" defaultValue="" onChange={e => { const pr = PRESETS[Number(e.target.value)]; if (pr) { setWidth(String(pr[1])); setHeight(pr[2] ? String(pr[2]) : ""); setPercent(""); if (pr[2]) { setKeepAspect(false); setMessage(`Preset set to exact ${pr[1]} × ${pr[2]}px — aspect lock turned off so the output matches the preset exactly. Re-check "Keep aspect ratio" to fit inside ${pr[1]} × ${pr[2]} instead without stretching.`); } } }}>
             <option value="" disabled>Common sizes…</option>
             {PRESETS.map(([label], i) => <option key={label} value={i}>{label}</option>)}
           </select>
-          {[25, 50, 75].map(p => <button key={p} type="button" className="btn secondary" onClick={() => setPercent(String(p))}>{p}%</button>)}
+          {[25, 50, 75].map(p => <button key={p} type="button" className="btn secondary" onClick={() => applyPercent(String(p))}>{p}%</button>)}
         </div></div>
       </div>
       <div className="actions">

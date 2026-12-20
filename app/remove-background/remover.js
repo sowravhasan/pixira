@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import CompareSlider from "../../components/CompareSlider";
+import { takeHandoffFile } from "../../lib/handoff";
 let sessionPromise = null;
 export default function Remover() {
   const [status, setStatus] = useState("Choose or drop a photo.");
@@ -15,6 +16,8 @@ export default function Remover() {
   const [hq, setHq] = useState(false);
   const [drag, setDrag] = useState(false);
   useEffect(() => { const onPaste = (e) => { const f = [...(e.clipboardData?.files || [])][0]; if (f) run(f); }; window.addEventListener("paste", onPaste); return () => window.removeEventListener("paste", onPaste); }, []);
+  // Continue-editing handoff (?continue=1): pick up the file sent from another tool.
+  useEffect(() => { takeHandoffFile().then(f => { if (f) run(f); }); }, []);
   const fileRef = useRef(null);
   const bmpRef = useRef(null);
   const maskRef = useRef(null); // { data, mn, mx, size }

@@ -176,11 +176,11 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
     const mime = demoFormat === "jpg" ? "image/jpeg" : `image/${demoFormat}`;
     canvas.toBlob((blob) => { if (blob) addFiles([new File([blob], `pixira-sample.${demoFormat}`, { type: mime })]); }, mime, 0.92);
   }
-  const settingsChanged = converted.length>0; const totalSaved = converted.reduce((sum, i) => sum + Math.max(0, i.file.size - i.result.blob.size), 0);
+  const settingsChanged = converted.length>0; const convertedOriginal = converted.reduce((sum, i) => sum + i.file.size, 0); const totalSaved = convertedOriginal - totalConverted;
 
   return (
         <section id="converter"><div className="wrap">
-          <h2>{heading}</h2><p className="privacy-badge">Private: files stay on your device.</p>{avifEncodeOk === false && <p role="alert" className="notice">Your browser cannot encode AVIF, so this tool will not produce a file here. Try Chrome or Edge, or use the <a href="/convert/jpg-to-webp/">JPG to WebP</a> / <a href="/convert/png-to-webp/">PNG to WebP</a> converter instead — nearly as small, works everywhere.</p>}{warning && <p role="alert" aria-live="assertive" className="notice">{warning} <button className="linklike" onClick={()=>setWarning("")}>Dismiss</button></p>}{progress && <p role="status" aria-live="polite">Processing {progress.done+1} of {progress.total} <button className="linklike" onClick={()=>{cancelRef.current=true;}}>Cancel</button></p>}
+          <h2>{heading}</h2><p className="privacy-badge">Private: files stay on your device.</p>{avifEncodeOk === false && <p role="alert" className="notice">Your browser cannot encode AVIF, so this tool will not produce a file here. Use the <a href="/convert/jpg-to-webp/">JPG to WebP</a> / <a href="/convert/png-to-webp/">PNG to WebP</a> converter instead — nearly as small, works everywhere.</p>}{warning && <p role="alert" aria-live="assertive" className="notice">{warning} <button className="linklike" onClick={()=>setWarning("")}>Dismiss</button></p>}{progress && <p role="status" aria-live="polite">Processing {progress.done+1} of {progress.total} <button className="linklike" onClick={()=>{cancelRef.current=true;}}>Cancel</button></p>}
           <details className="formats-disclosure"><summary>Supported formats</summary><p className="muted">{inputFormat ? `This page accepts ${inputFormat.toUpperCase()} files only.` : "Input: PNG, JPG, WebP, GIF, BMP, SVG, AVIF, ICO and HEIC."} Maximum 50 files, 50 MB each.</p></details>{demoFormat && <p><button className="linklike" onClick={addSample}>Try a demo image</button></p>}
           <div
             className={`drop ${drag ? "drag" : ""}`}
@@ -299,15 +299,15 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
             <button className="btn secondary" onClick={() => { setMode("compress"); setCompressOptions({ ...compressOptions, format: "auto", quality: 95, targetSizeKb: "" }); }}>Max quality</button>
           </div></details>}
           {converted.length > 0 && <div className="result-card" role="status">
-              <strong>✓ Done{totalSaved > 0 ? ` — ${Math.round(totalSaved / Math.max(1,totalOriginal) * 100)}% smaller` : ""}</strong>
-              <span>{formatBytes(totalOriginal)} → {formatBytes(totalConverted)}</span>
+              <strong>✓ Done{totalSaved > 0 ? ` — ${Math.round(totalSaved / Math.max(1,convertedOriginal) * 100)}% smaller` : ""}</strong>
+              <span>{formatBytes(convertedOriginal)} → {formatBytes(totalConverted)}</span>
               <span className="continue-row"><label htmlFor="continueTool">Continue editing in</label>
                 <select id="continueTool" defaultValue="" onChange={e => { const t = e.target.value; if (t && selected) sendToTool(selected.result.blob, selected.result.filename, t); }}>
                   <option value="">Choose a tool…</option>
                   {CONTINUE_TARGETS.map(([path, label]) => <option key={path} value={path}>{label}</option>)}
                 </select></span>
             </div>}
-            {converted.length > 0 && <p className="notice ok">Batch total: {formatBytes(totalOriginal)} → {formatBytes(totalConverted)} · {totalSaved >= 0 ? `saved ${formatBytes(totalSaved)}` : `${formatBytes(-totalSaved)} larger`}</p>}
+            {converted.length > 0 && <p className="notice ok">Batch total: {formatBytes(convertedOriginal)} → {formatBytes(totalConverted)} · {totalSaved > 0 ? `saved ${formatBytes(totalSaved)}` : totalSaved < 0 ? `${formatBytes(-totalSaved)} larger` : "same size"}</p>}
           <div className="actions">
             <button className="btn" disabled={!items.length || busy} onClick={convertAll}>{busy ? "Processing…" : mode === "compress" ? `Compress ${items.length || ""} image${items.length === 1 ? "" : "s"}` : mode === "enhance" ? `Enhance ${items.length || ""} image${items.length === 1 ? "" : "s"}` : `Convert ${items.length || ""} to ${options.format.toUpperCase()}`}</button>
             <button className="btn secondary" disabled={!converted.length || busy} onClick={downloadZip}>Download all as ZIP</button>

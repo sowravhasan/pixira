@@ -7,7 +7,7 @@ export const metadata = {
   twitter: { card: "summary_large_image", title: "DOCX to PDF Converter \u2014 Free & Private | Pixira", description: "Convert a DOCX Word document to PDF free in your browser for sharing and printing. Clean A4 layout, no upload, no sign-up, no watermark.", images: ["/og/docx-to-pdf.png"] },
 };
 export default function Page() {
-  const faqs = [["Does it keep my Word formatting?", "Paragraphs and text are preserved in a clean layout; complex formatting is simplified."], ["Can I convert .doc files?", "Only .docx. Open old .doc files in Word or LibreOffice and save as .docx first."], ["Are files uploaded?", "No. Everything runs in your browser."]];
+  const faqs = [["Does it keep my Word formatting?", "Paragraphs, text and manual page breaks are preserved in a clean layout; complex formatting is simplified."], ["Can I convert .doc files?", "Only .docx. Open old .doc files in Word or LibreOffice and save as .docx first."], ["Are files uploaded?", "No. Everything runs in your browser."]];
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
   const appLd = { "@context": "https://schema.org", "@type": "WebApplication", name: "Pixira \u2014 DOCX to PDF converter online", url: "https://pixira.pages.dev/docx-to-pdf/", applicationCategory: "UtilitiesApplication", operatingSystem: "Any modern browser", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, description: "Convert a DOCX Word document to PDF free in your browser for sharing and printing. Clean A4 layout, no upload, no sign-up, no watermark." };
   return <>

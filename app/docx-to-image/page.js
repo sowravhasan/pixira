@@ -10,7 +10,7 @@ export default function Page() {
   const faqs = [
     ["Does Bengali text render correctly?", "Yes. Pixira loads Bengali and English fonts explicitly before rendering, so mixed বাংলা and English documents shape correctly in the page images."],
     ["PNG or JPG for document pages?", "PNG keeps text sharpest; JPG is smaller for sharing. Both are A4 page size at 1240 × 1754 pixels."],
-    ["Will layout match Word exactly?", "Text is laid out in clean A4 pages; complex Word formatting, floating images and intricate tables are simplified."],
+    ["Will layout match Word exactly?", "Text is laid out in clean A4 pages and manual page breaks start a new page image; complex Word formatting, floating images and intricate tables are simplified."],
     ["Is my document uploaded?", "No. Extraction and rendering happen in your browser."],
   ];
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { takeHandoffFile } from "../lib/handoff";
-import { baseName, formatBytes, loadImage } from "../lib/convert";
+import { baseName, formatBytes, loadImage, withJpegDensity } from "../lib/convert";
 import { removeBackgroundCanvas } from "../lib/bgremove";
 
 // Sizes at 300 DPI. Presets cover the most common portal requirements;
@@ -57,14 +57,17 @@ export default function PassportTool() {
   }
 
   async function encodeJpeg(canvas) {
-    const target = Number(targetKb) > 0 ? Number(targetKb) * 1024 : 0;
+    // Decimal KB (100KB = 100,000 bytes), matching portal limits.
+    // Density is stamped before measuring so the final file stays <= target.
+    const target = Number(targetKb) > 0 ? Number(targetKb) * 1000 : 0;
+    const encode = async (q) => withJpegDensity(await new Promise(r => canvas.toBlob(r, "image/jpeg", q)), 300);
     let quality = 0.92;
-    let blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", quality));
+    let blob = await encode(quality);
     if (target && blob.size > target) {
       let low = 0.3, high = quality;
       for (let i = 0; i < 8; i++) {
         const mid = (low + high) / 2;
-        const cand = await new Promise(r => canvas.toBlob(r, "image/jpeg", mid));
+        const cand = await encode(mid);
         if (cand.size > target) high = mid; else { low = mid; blob = cand; }
       }
     }
@@ -101,7 +104,7 @@ export default function PassportTool() {
     const startY = (H - (rows * ph + (rows - 1) * gap)) / 2;
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++)
       ctx.drawImage(result.canvas, startX + c * (pw + gap), startY + r * (ph + gap));
-    const blob = await new Promise(res => canvas.toBlob(res, "image/jpeg", 0.95));
+    const blob = await withJpegDensity(await new Promise(res => canvas.toBlob(res, "image/jpeg", 0.95)), 300);
     setSheet({ url: URL.createObjectURL(blob), blob, count: cols * rows });
   }
 
