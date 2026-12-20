@@ -16,6 +16,9 @@
   Cache-Control: public, max-age=2592000, immutable
 /ort/*
   Cache-Control: public, max-age=2592000, immutable
+/avif/*
+  Cache-Control: public, max-age=2592000, immutable
+  Content-Type: application/wasm
 /og/*
   Cache-Control: public, max-age=2592000
 /*.png

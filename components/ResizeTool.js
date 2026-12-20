@@ -128,8 +128,8 @@ export default function ResizeTool() {
         <div><label htmlFor="resizeQuality">JPG/WebP quality: {quality}%</label>
           <input id="resizeQuality" type="range" min="40" max="100" value={quality} onChange={e => setQuality(Number(e.target.value))} /></div>
         <label className="check"><input type="checkbox" checked={keepAspect} onChange={e => setKeepAspect(e.target.checked)} /> Keep aspect ratio (never stretch)</label>
-        <div><label>Common sizes</label><div className="preset-row">
-          <select aria-label="Common sizes" defaultValue="" onChange={e => { const pr = PRESETS[Number(e.target.value)]; if (pr) { setWidth(String(pr[1])); setHeight(pr[2] ? String(pr[2]) : ""); setPercent(""); if (pr[2]) { setKeepAspect(false); setMessage(`Preset set to exact ${pr[1]} × ${pr[2]}px — aspect lock turned off so the output matches the preset exactly. Re-check "Keep aspect ratio" to fit inside ${pr[1]} × ${pr[2]} instead without stretching.`); } } }}>
+        <div><label htmlFor="resizeCommonSizes">Common sizes</label><div className="preset-row">
+          <select id="resizeCommonSizes" defaultValue="" onChange={e => { const pr = PRESETS[Number(e.target.value)]; if (pr) { setWidth(String(pr[1])); setHeight(pr[2] ? String(pr[2]) : ""); setPercent(""); if (pr[2]) { setKeepAspect(false); setMessage(`Preset set to exact ${pr[1]} × ${pr[2]}px — aspect lock turned off so the output matches the preset exactly. Re-check "Keep aspect ratio" to fit inside ${pr[1]} × ${pr[2]} instead without stretching.`); } } }}>
             <option value="" disabled>Common sizes…</option>
             {PRESETS.map(([label], i) => <option key={label} value={i}>{label}</option>)}
           </select>

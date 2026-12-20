@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import CompareSlider from "../components/CompareSlider";
-import { OUTPUT_FORMATS, compressImage, convertImage, enhanceImage, formatBytes, loadImage } from "../lib/convert";
+import dynamic from "next/dynamic";
+const CompareSlider = dynamic(() => import("../components/CompareSlider"), { ssr: false });
+import { OUTPUT_FORMATS, avifFallbackAvailable, compressImage, convertImage, enhanceImage, formatBytes, loadImage } from "../lib/convert";
 import { detectFormat } from "../lib/formats";
 import { CONTINUE_TARGETS, sendToTool, takeHandoffFile } from "../lib/handoff";
 
@@ -29,7 +30,7 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
     format: locked ? (targetKb ? "same" : presetFormat) : (initialMode === "compress" && ["jpg","png","webp"].includes(presetFormat) ? presetFormat : "auto"), quality: 88, targetSizeKb: targetKb, maxDimension: "", background: "#ffffff",
   });
   const [enhanceOptions, setEnhanceOptions] = useState({
-    format: locked ? "same" : "png", quality: 95, scale: slug === "sharpen-image" || slug === "image-enhancer" ? 1 : (["1","2","3"].includes(String(presetFormat)) ? Number(presetFormat) : 2), sharpness: slug === "upscale-image" ? 25 : 35, contrast: slug === "upscale-image" ? 0 : 12, saturation: slug === "upscale-image" ? 0 : 10, brightness: 0, background: "#ffffff",
+    format: locked ? "same" : "png", quality: 95, scale: slug === "sharpen-image" || slug === "image-enhancer" ? 1 : (["1","2","3"].includes(String(presetFormat)) ? Number(presetFormat) : 2), sharpness: slug === "upscale-image" ? 12 : 35, contrast: slug === "upscale-image" ? 0 : 12, saturation: slug === "upscale-image" ? 0 : 10, brightness: 0, background: "#ffffff",
   });
   const [options, setOptions] = useState({
     format: ["png","jpg","webp","gif","ico","bmp","avif","svg"].includes(presetFormat) ? presetFormat : "webp",
@@ -43,6 +44,7 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
   });
   const inputRef = useRef(null);
 
+  const validItems = items.filter((i) => !i.error && i.width);
   const converted = items.filter((i) => i.result); const selected = converted.find(i=>i.id===selectedId) || converted[0];
   const totalOriginal = useMemo(() => items.reduce((sum, i) => sum + i.file.size, 0), [items]);
   const totalConverted = useMemo(() => converted.reduce((sum, i) => sum + i.result.blob.size, 0), [converted]);
@@ -103,13 +105,15 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
     try { localStorage.setItem(`pixira-settings-${slug || "home"}`, JSON.stringify({ quality: mode === "compress" ? compressOptions.quality : options.quality })); } catch {}
     cancelRef.current=false; setBusy(true);
     setMessage(mode === "compress" ? "Optimising in your browser…" : mode === "enhance" ? "Enhancing in your browser…" : "Converting in your browser…");
-    const updated = [];
-    for (let index = 0; index < items.length; index++) { if(cancelRef.current) break; setProgress({done:index,total:items.length});
-      setMessage(`Processing ${index + 1} of ${items.length}: ${items[index].file.name} — one at a time so large batches stay stable.`);
-      const done = await convertOne(items[index]);
+    if (!validItems.length) { setMessage("No valid images to process. Check the errors below."); return; }
+    const updated = [...items];
+    let doneCount = 0;
+    for (let index = 0; index < items.length; index++) { if(cancelRef.current) break; if (items[index].error || !items[index].width) continue; setProgress({done:doneCount,total:validItems.length});
+      setMessage(`Processing ${doneCount + 1} of ${validItems.length}: ${items[index].file.name} — one at a time so large batches stay stable.`);
+      const done = await convertOne(items[index]); doneCount++;
       if (items[index].result?.url && done.result?.url !== items[index].result.url) URL.revokeObjectURL(items[index].result.url);
-      updated.push(done);
-      setItems([...updated, ...items.slice(index + 1)]);
+      updated[index] = done;
+      setItems([...updated]);
     }
     setItems(updated);
     const ok = updated.filter((i) => i.result).length;
@@ -180,7 +184,9 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
 
   return (
         <section id="converter"><div className="wrap">
-          <h2>{heading}</h2><p className="privacy-badge">Private: files stay on your device.</p>{avifEncodeOk === false && <p role="alert" className="notice">Your browser cannot encode AVIF, so this tool will not produce a file here. Use the <a href="/convert/jpg-to-webp/">JPG to WebP</a> / <a href="/convert/png-to-webp/">PNG to WebP</a> converter instead — nearly as small, works everywhere.</p>}{warning && <p role="alert" aria-live="assertive" className="notice">{warning} <button className="linklike" onClick={()=>setWarning("")}>Dismiss</button></p>}{progress && <p role="status" aria-live="polite">Processing {progress.done+1} of {progress.total} <button className="linklike" onClick={()=>{cancelRef.current=true;}}>Cancel</button></p>}
+          <h2>{heading}</h2><p className="privacy-badge">Private: files stay on your device.</p>{avifEncodeOk === false && (avifFallbackAvailable()
+            ? <p role="status" className="notice">Your browser has no built-in AVIF encoder, so Pixira will load its local AVIF encoder (about 3.4 MB, once) and encode on your device. Nothing is uploaded.</p>
+            : <p role="alert" className="notice">AVIF encoding is unavailable in this browser. Convert to <button className="linklike" onClick={() => { setOptions(o => ({ ...o, format: "webp" })); setCompressOptions(o => ({ ...o, format: "webp" })); setEnhanceOptions(o => ({ ...o, format: "webp" })); }}>WebP</button> or <button className="linklike" onClick={() => { setOptions(o => ({ ...o, format: "jpg" })); setCompressOptions(o => ({ ...o, format: "jpg" })); setEnhanceOptions(o => ({ ...o, format: "jpg" })); }}>JPG</button> instead.</p>)}{warning && <p role="alert" aria-live="assertive" className="notice">{warning} <button className="linklike" onClick={()=>setWarning("")}>Dismiss</button></p>}{progress && <p role="status" aria-live="polite">Processing {progress.done+1} of {progress.total} <button className="linklike" onClick={()=>{cancelRef.current=true;}}>Cancel</button></p>}
           <details className="formats-disclosure"><summary>Supported formats</summary><p className="muted">{inputFormat ? `This page accepts ${inputFormat.toUpperCase()} files only.` : "Input: PNG, JPG, WebP, GIF, BMP, SVG, AVIF, ICO and HEIC."} Maximum 50 files, 50 MB each.</p></details>{demoFormat && <p><button className="linklike" onClick={addSample}>Try a demo image</button></p>}
           <div
             className={`drop ${drag ? "drag" : ""}`}
@@ -226,10 +232,10 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
                   <option value="webp">WebP</option><option value="jpg">JPG</option>
                   <option value="png">PNG — lossless, larger</option><option value="avif">AVIF — if browser supports it</option>
                 </select></div>}
-              {locked && <div><label>Output</label><div>{isTargetKb ? `Under ${targetKb}KB · JPG stays JPG, WebP stays WebP, other formats save as WebP` : `${presetFormat.toUpperCase()} — same format, compressed`}</div></div>}
+              {locked && <div><span className="field-label">Output</span><div>{isTargetKb ? `Under ${Number(targetKb).toLocaleString("en-US")},000 bytes (${targetKb} KB decimal) · JPG stays JPG, WebP stays WebP, other formats save as WebP` : `${presetFormat.toUpperCase()} — same format, compressed`}</div></div>}
               {!(locked && (presetFormat === "png" || isTargetKb)) && <div><label htmlFor="compressQuality">Visual quality: {compressOptions.quality}%</label>
                 <input id="compressQuality" type="range" min="35" max="98" value={compressOptions.quality} onChange={(e) => setCompressOptions({ ...compressOptions, quality: e.target.value })} /></div>}
-              {!locked && <div><label htmlFor="targetSize">Target size KB, optional</label>
+              {!locked && <div><label htmlFor="targetSize">Target size KB (decimal, 1 KB = 1,000 bytes), optional</label>
                 <input id="targetSize" type="number" min="5" placeholder="e.g. 200" value={compressOptions.targetSizeKb} onChange={(e) => setCompressOptions({ ...compressOptions, targetSizeKb: e.target.value })} /></div>}
               {!locked && <div><label htmlFor="maxDimension">Max width/height px, optional</label>
                 <input id="maxDimension" type="number" min="64" placeholder="Keep original" value={compressOptions.maxDimension} onChange={(e) => setCompressOptions({ ...compressOptions, maxDimension: e.target.value })} /></div>}
@@ -250,7 +256,7 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
                   <option value="png">PNG — best quality</option><option value="webp">WebP — smaller</option>
                   <option value="jpg">JPG — photos</option><option value="avif">AVIF — if supported</option>
                 </select></div>}
-              {locked && <div><label>Output</label><div>Same format as your image{isUpscale ? ", larger dimensions" : ", same dimensions"}</div></div>}
+              {locked && <div><span className="field-label">Output</span><div>Same format as your image{isUpscale ? ", larger dimensions" : ", same dimensions"}</div></div>}
               {(!locked || isUpscale) && <div><label htmlFor="scale">Upscale</label>
                 <select id="scale" value={enhanceOptions.scale} onChange={(e) => setEnhanceOptions({ ...enhanceOptions, scale: e.target.value })}>
                   {!isUpscale && <option value="1">1× — enhance only</option>}<option value="2">2× — recommended</option><option value="3">3× — large output</option>
@@ -277,7 +283,7 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
               <select id="format" value={options.format} onChange={(e) => setOptions({ ...options, format: e.target.value })}>
                 {OUTPUT_FORMATS.map((f) => <option key={f.value} value={f.value}>{f.label} — {f.note}</option>)}
               </select></div>}
-            {locked && <div><label>Output format</label><div>{options.format.toUpperCase()} — fixed for this page</div></div>}
+            {locked && <div><span className="field-label">Output format</span><div>{options.format.toUpperCase()} — fixed for this page</div></div>}
             {["jpg","webp","avif"].includes(options.format) && <div><label htmlFor="quality">Quality: {options.quality}%</label>
               <input id="quality" type="range" min="10" max="100" value={options.quality} onChange={(e) => setOptions({ ...options, quality: e.target.value })} /></div>}
             <details className="advanced-settings"><summary>Advanced settings</summary><div className="advanced-grid">{(!locked || inputFormat === "svg") && <div><label htmlFor="width">{inputFormat === "svg" ? "Output width px" : "Width px, optional"}</label>
@@ -286,9 +292,9 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
               <input id="height" type="number" min="1" placeholder="Original" value={options.height} onChange={(e) => setOptions({ ...options, height: e.target.value })} /></div>}
             {["jpg","bmp","gif"].includes(options.format) && <div><label htmlFor="background">Background for transparent areas</label>
               <input id="background" type="color" value={options.background} onChange={(e) => setOptions({ ...options, background: e.target.value })} /></div>}
-            {options.format === "ico" && <div><label>ICO sizes in one file</label><div className="preset-row">{[16,24,32,48,64,128,256].map((size) => <label key={size} className="check"><input type="checkbox" checked={(options.icoSizes||[]).includes(size)} onChange={(e)=>{const next=e.target.checked?[...(options.icoSizes||[]),size]:(options.icoSizes||[]).filter(x=>x!==size); setOptions({...options, icoSizes: next.length?next:[16]});}} /> {size}</label>)}</div></div>}
+            {options.format === "ico" && <div role="group" aria-label="ICO sizes in one file"><span className="field-label">ICO sizes in one file</span><div className="preset-row">{[16,24,32,48,64,128,256].map((size) => <label key={size} className="check"><input type="checkbox" checked={(options.icoSizes||[]).includes(size)} onChange={(e)=>{const next=e.target.checked?[...(options.icoSizes||[]),size]:(options.icoSizes||[]).filter(x=>x!==size); setOptions({...options, icoSizes: next.length?next:[16]});}} /> {size}</label>)}</div></div>}
             {(!locked || inputFormat === "svg") && <label className="check"><input type="checkbox" checked={options.keepAspect} onChange={(e) => setOptions({ ...options, keepAspect: e.target.checked })} /> Keep aspect ratio</label>}
-            <div><label>Batch</label><div>{items.length} file{items.length === 1 ? "" : "s"} · {formatBytes(totalOriginal)}{converted.length ? ` → ${formatBytes(totalConverted)}` : ""}</div></div>
+            <div><span className="field-label">Batch</span><div>{items.length} file{items.length === 1 ? "" : "s"} · {formatBytes(totalOriginal)}{converted.length ? ` → ${formatBytes(totalConverted)}` : ""}</div></div>
           </div></details>
             </div>}
 
@@ -309,7 +315,7 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
             </div>}
             {converted.length > 0 && <p className="notice ok">Batch total: {formatBytes(convertedOriginal)} → {formatBytes(totalConverted)} · {totalSaved > 0 ? `saved ${formatBytes(totalSaved)}` : totalSaved < 0 ? `${formatBytes(-totalSaved)} larger` : "same size"}</p>}
           <div className="actions">
-            <button className="btn" disabled={!items.length || busy} onClick={convertAll}>{busy ? "Processing…" : mode === "compress" ? `Compress ${items.length || ""} image${items.length === 1 ? "" : "s"}` : mode === "enhance" ? `Enhance ${items.length || ""} image${items.length === 1 ? "" : "s"}` : `Convert ${items.length || ""} to ${options.format.toUpperCase()}`}</button>
+            <button className="btn" disabled={!validItems.length || busy || (avifEncodeOk === false && !avifFallbackAvailable() && (options.format === "avif" || compressOptions.format === "avif" || enhanceOptions.format === "avif"))} onClick={convertAll}>{busy ? "Processing…" : mode === "compress" ? `Compress ${validItems.length || ""} image${validItems.length === 1 ? "" : "s"}` : mode === "enhance" ? `Enhance ${validItems.length || ""} image${validItems.length === 1 ? "" : "s"}` : `Convert ${validItems.length || ""} to ${options.format.toUpperCase()}`}</button>
             <button className="btn secondary" disabled={!converted.length || busy} onClick={downloadZip}>Download all as ZIP</button>
             <button className="btn secondary" disabled={!items.length || busy} onClick={clearAll}>Clear all</button>
           </div>
@@ -355,7 +361,7 @@ export default function Studio({ initialMode = "convert", presetFormat = "webp",
                   <h3>{item.file.name}</h3>
                   <div className="muted">{item.width ? `${item.width} × ${item.height}px · ` : ""}{formatBytes(item.file.size)} · {item.file.type || "image"}</div>
                   {item.error && <div className="error">{item.error}</div>}
-                  {item.result?.warning && <div className="error">{item.result.warning}</div>}{item.result && <div className="done">Processed: {item.result.filename} · {item.result.width} × {item.result.height}px · {formatBytes(item.result.blob.size)}</div>}
+                  {item.result?.warning && <div className="error">{item.result.warning}</div>}{item.result && <div className="done">Processed: {item.result.filename} · {item.result.width} × {item.result.height}px · {formatBytes(item.result.blob.size)} ({item.result.blob.size.toLocaleString("en-US")} bytes{item.result.targetBytes ? `, cap ${item.result.targetBytes.toLocaleString("en-US")} bytes` : ""})</div>}
                 </div>
                 <div className="muted">Tool<br /><strong>{(item.result?.tool || mode).toUpperCase()}</strong>{item.result?.savedPercent > 0 && <><br />{item.result.savedPercent}% smaller</>}</div>
                 <div className="actions">

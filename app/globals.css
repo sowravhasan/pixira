@@ -13,7 +13,7 @@ section{padding:64px 0;border-bottom:1px solid var(--line)}h2{font-size:clamp(32
 .drop{border:2px dashed var(--ink);padding:54px 28px;text-align:center;background:var(--soft);cursor:pointer;transition:.18s}.drop:hover,.drop.drag{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--paper))}
 .drop strong{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-size:clamp(26px,3vw,36px);line-height:1.2;display:block}.drop input{display:none}
 .controls{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;border:1.5px solid var(--ink);padding:24px;margin:28px 0;background:var(--paper)}
-label{font-size:12px;text-transform:uppercase;letter-spacing:.09em;font-weight:700;display:block;margin-bottom:7px}
+label,.field-label{font-size:12px;text-transform:uppercase;letter-spacing:.09em;font-weight:700;display:block;margin-bottom:7px}
 input,select{width:100%;padding:13px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:0}input:focus,select:focus{outline:3px solid color-mix(in srgb,var(--red) 22%,transparent);border-color:var(--red)}
 .btn{border:1.5px solid var(--red);background:var(--red);color:var(--paper);border-radius:999px;padding:13px 22px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center}.btn:hover{background:var(--ink);border-color:var(--ink)}.btn.secondary{background:transparent;color:var(--ink);border-color:var(--ink)}.btn:disabled{opacity:.45;cursor:not-allowed}
 .check{display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:15px;padding-top:30px}.check input{width:20px;height:20px;accent-color:var(--red)}
@@ -173,7 +173,7 @@ section{padding:64px 0}
 .compare-handle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .compare-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .compare-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
-.compare-toolbar-label{font-size:12px;text-transform:uppercase;letter-spacing:.09em;font-weight:700}
+.compare-toolbar-label,.field-label{font-size:12px;text-transform:uppercase;letter-spacing:.09em;font-weight:700}
 .compare-switch{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:0;text-transform:none;letter-spacing:0;font-size:15px;cursor:pointer}
 .compare-switch input{position:absolute;opacity:0;width:44px;height:44px;margin:0;cursor:pointer}
 .compare-switch span{position:relative;flex:0 0 auto;width:44px;height:24px;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper);transition:background .15s}

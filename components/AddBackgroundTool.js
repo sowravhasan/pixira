@@ -72,7 +72,7 @@ export default function AddBackgroundTool() {
         aria-label="Choose an image to add a background to" onChange={e => { onFile(e.target.files?.[0]); e.target.value = ""; }} />
       {src && <>
         <div className="controls">
-          <div><label>Background colour</label>
+          <div role="group" aria-label="Background colour"><span className="field-label">Background colour</span>
             <div className="preset-row">{PRESETS.map(([label, value]) => (
               <button key={value} type="button" className={colour === value && !gradient ? "btn" : "btn secondary"}
                 aria-pressed={colour === value && !gradient} onClick={() => { setColour(value); setGradient(false); setResult(null); }}>{label}</button>))}
